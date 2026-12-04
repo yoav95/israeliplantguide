@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#244b38">
+    <meta name="description" content="מדריך צמחים לגינות ולמרפסות.">
+    <title>מדריך צמחים</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <section class="guide-section" id="guide" aria-labelledby="guide-title">
+        <div class="section-heading"><div><h1 id="guide-title">מדריך הצמחים לגנן הישראלי</h1><p>מצאו צמחים לפי התנאים שלכם.</p></div><div class="heading-actions"><a class="primary-button" id="create-link" href="create.html">יצירת כרטיס</a></div></div>
+        <p id="storage-error" class="form-message error" role="alert" hidden></p>
+        <div class="search-bar">
+          <label class="search-field"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="חיפוש לפי שם או תכונה..." aria-label="חיפוש צמחים" autocomplete="off"></label>
+        </div>
+        <div class="catalog-layout">
+          <div class="filters" role="group" aria-labelledby="filter-title">
+            <div class="filter-heading"><h2 id="filter-title">סוג צמח ותאורה</h2><button type="button" class="text-button" id="clear-filters">ניקוי הכל</button></div>
+            <div id="filter-groups"></div>
+          </div>
+          <div class="catalog">
+            <div class="catalog-toolbar"><p id="results-count" role="status" aria-live="polite"></p><label class="sort-label"><span>מיון לפי:</span><select id="sort" aria-label="מיון צמחים"><option value="recommended">המומלצים שלנו</option><option value="name">שם הצמח</option><option value="water">פחות השקיה</option></select></label></div>
+            <div id="active-filters" class="active-filters"></div>
+            <div id="plant-grid" class="plant-grid"></div>
+            <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h3>עוד לא מצאנו את ההתאמה</h3><p>נסו לבחור סוג אחר, להסיר תנאי אור או לשנות את החיפוש.</p><button class="primary-button" type="button" id="reset-search">להציג את כל הצמחים</button></div>
+            <p class="catalog-note">כל פינה קצת שונה. ההמלצות הן נקודת התחלה — התאימו את הטיפול לעונה ולתנאים אצלכם.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>קטלוג לדוגמה · תמונות להמחשה</footer>
+    <dialog id="plant-dialog" aria-labelledby="dialog-title"><button type="button" id="close-dialog" class="close-dialog" aria-label="סגירה">×</button><div id="dialog-content"></div></dialog>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+import { plants, tags } from "./plants.js";
+
+const storageKey = "plant-guide-custom-plants";
+const editsKey = "plant-guide-sample-edits";
+
+function isValidPlantData(plant, sample = false) {
+  if (!plant || typeof plant !== "object" || typeof plant.id !== "string") return false;
+  const bilingual = (value) => value && typeof value === "object" &&
+    ["he", "en"].every((language) => typeof value[language] === "string");
+  if (!["name", "description", "care", "flowering"].every((key) => bilingual(plant[key]))) return false;
+  if (!plant.name.he.trim() || typeof plant.botanical !== "string" || ![null, 1, 2, 3].includes(plant.water)) return false;
+  if (!Array.isArray(plant.tags) || !plant.tags.every((tag) => typeof tag === "string" && Object.hasOwn(tags, tag))) return false;
+  if (typeof plant.image !== "string") return false;
+  if (plant.image && !(sample && /^photo-[a-zA-Z0-9-]+$/.test(plant.image)) &&
+      !/^\/images\/uploads\/[a-f0-9-]{36}\.(jpg|png|gif|webp)$/.test(plant.image)) {
+    try {
+      if (new URL(plant.image).protocol !== "https:") return false;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+export function isValidPlant(plant) {
+  return isValidPlantData(plant) && plant.id.startsWith("custom-");
+}
+
+export function getPlantImageUrl(plant, width, quality) {
+  if (!plant.image || plant.image.startsWith("/") || /^https:/i.test(plant.image)) return plant.image;
+  return `https://images.unsplash.com/${plant.image}?auto=format&fit=crop&w=${width}&q=${quality}`;
+}
+
+export function loadCustomPlants(storage = localStorage) {
+  const data = storage.getItem(storageKey);
+  if (data === null) return [];
+  const result = JSON.parse(data);
+  if (!Array.isArray(result) || !result.every(isValidPlant) || new Set(result.map((plant) => plant.id)).size !== result.length) {
+    throw new Error("Invalid saved plant data");
+  }
+  return result;
+}
+
+export function saveCustomPlant(plant, storage = localStorage) {
+  if (!isValidPlant(plant)) throw new Error("Invalid plant");
+  const saved = loadCustomPlants(storage);
+  if (saved.some((item) => item.id === plant.id)) throw new Error("Duplicate plant ID");
+  storage.setItem(storageKey, JSON.stringify([...saved, plant]));
+}
+
+export function loadSampleEdits(storage = localStorage) {
+  const data = storage.getItem(editsKey);
+  if (data === null) return [];
+  const result = JSON.parse(data);
+  if (!Array.isArray(result) ||
+      !result.every((plant) => isValidPlantData(plant, true) && plants.some((sample) => sample.id === plant.id)) ||
+      new Set(result.map((plant) => plant.id)).size !== result.length) {
+    throw new Error("Invalid saved plant edits");
+  }
+  return result;
+}
+
+export function loadPlantCollection(storage = localStorage) {
+  const edits = new Map(loadSampleEdits(storage).map((plant) => [plant.id, plant]));
+  return [...plants.map((plant) => edits.get(plant.id) || plant), ...loadCustomPlants(storage)];
+}
+
+export function updatePlant(plant, storage = localStorage) {
+  if (plants.some((sample) => sample.id === plant.id)) {
+    if (!isValidPlantData(plant, true)) throw new Error("Invalid plant");
+    const edits = loadSampleEdits(storage);
+    const index = edits.findIndex((item) => item.id === plant.id);
+    if (index === -1) edits.push(plant);
+    else edits[index] = plant;
+    storage.setItem(editsKey, JSON.stringify(edits));
+    return;
+  }
+  if (!isValidPlant(plant)) throw new Error("Invalid plant");
+  const saved = loadCustomPlants(storage);
+  const index = saved.findIndex((item) => item.id === plant.id);
+  if (index === -1) throw new Error("Plant not found");
+  saved[index] = plant;
+  storage.setItem(storageKey, JSON.stringify(saved));
+}
