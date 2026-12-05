@@ -43,7 +43,7 @@ Localhost allows editing without sign-in; `?firebase=1` enables Google sign-in l
 firebase deploy --only hosting --project plants-guide-174e4
 ```
 
-Visitors see the updated catalog after deployment and refreshing. Existing photos are retained when cards are changed or deleted. No GitHub Actions secret or automatic deployment is needed. Drafts are separate per browser and remain there after publishing; use a signed-out or private window to check the published catalog.
+Visitors see the updated catalog after deployment and refreshing. Catalog JSON and JavaScript revalidate on reload. When upgrading from an older cached version, use Ctrl+F5 once. Existing photos are retained when cards are changed or deleted. No GitHub Actions secret or automatic deployment is needed. Drafts are separate per browser and remain there after publishing; use a signed-out or private window to check the published catalog.
 
 ## Plant collection
 

@@ -13,6 +13,17 @@
       "package.json",
       "server.js",
       "functions/**"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(js|json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
     ]
   }
 }
