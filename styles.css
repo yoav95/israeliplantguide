@@ -138,6 +138,7 @@ dialog::backdrop{background:#10241db3;backdrop-filter:blur(4px)}
 .editor-tags input{accent-color:var(--green);width:16px;height:16px;margin:0}
 .editor-tags label:has(input:checked){background:#e8efdf;border-color:#94ab7d}
 .water-field{max-width:260px}
+.form-extra-field{margin-bottom:20px}
 .current-image{display:grid;justify-items:start;gap:8px;margin-bottom:16px;font-size:12px}
 .current-image img{width:120px;height:90px;object-fit:cover;border-radius:7px;background:#e8ecdf}
 .editor-form .current-image label{display:flex;align-items:center;gap:7px;font-weight:400}

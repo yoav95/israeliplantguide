@@ -32,18 +32,31 @@ test("editing custom and sample plants persists without duplicating or modifying
   saveCustomPlant(plant, storage);
   const customEdit = { ...plant, name: { ...plant.name, he: "אלון מעודכן" }, tags: [] };
   updatePlant(customEdit, storage);
-  const sample = plants.find((item) => item.id === "olive");
+  const sample = plants.find((item) => item.name.he === "תפוז סיני");
   const image = "/images/uploads/12345678-1234-1234-1234-123456789abc.png";
-  const sampleEdit = { ...sample, name: { ...sample.name, he: "זית מעודכן" }, image };
+  const sampleEdit = { ...sample, name: { ...sample.name, he: "תפוז מעודכן" }, image };
   updatePlant(sampleEdit, storage);
   const collection = loadPlantCollection(storage);
-  assert.equal(collection.filter((item) => item.id === "olive").length, 1);
-  assert.equal(collection.find((item) => item.id === "olive").name.he, "זית מעודכן");
-  assert.equal(plants.find((item) => item.id === "olive").name.he, "זית");
+  assert.equal(collection.filter((item) => item.id === sample.id).length, 1);
+  assert.equal(collection.find((item) => item.id === sample.id).name.he, "תפוז מעודכן");
+  assert.equal(plants.find((item) => item.id === sample.id).name.he, "תפוז סיני");
   assert.equal(collection.find((item) => item.id === plant.id).name.en, "Oak");
   assert.equal(getPlantImageUrl(sampleEdit, 650, 80), image);
-  assert.match(getPlantImageUrl(sample, 650, 80), /^https:\/\/images\.unsplash\.com\//);
+  assert.equal(getPlantImageUrl(sample, 650, 80), "");
   assert.throws(() => updatePlant({ ...plant, id: "custom-missing" }, storage), /not found/);
+});
+
+test("edits to removed sample plants are retained without hiding the new catalog or user cards", () => {
+  const storage = memoryStorage();
+  const legacy = { ...plant, id: "olive", image: "photo-1441974231531-c6227db76b6e" };
+  storage.setItem("plant-guide-sample-edits", JSON.stringify([legacy]));
+  saveCustomPlant(plant, storage);
+  const collection = loadPlantCollection(storage);
+  assert.equal(collection.length, plants.length + 1);
+  assert.equal(collection.some((item) => item.id === "olive"), false);
+  assert.equal(collection.some((item) => item.id === "custom-oak"), true);
+  updatePlant({ ...plants[0], light: "צל", flowerColor: "", growthType: "" }, storage);
+  assert.ok(JSON.parse(storage.getItem("plant-guide-sample-edits")).some((item) => item.id === "olive"));
 });
 
 test("invalid or corrupt stored cards cannot be saved over", () => {

@@ -26,18 +26,21 @@
             <label><span>שם הצמח (חובה)</span><input name="nameHe" required maxlength="120"></label>
             <label><span>שם בוטני</span><input name="botanical" dir="ltr" maxlength="160" placeholder="Olea europaea"></label>
             <label class="form-wide"><span>תיאור</span><textarea name="descriptionHe" maxlength="1000" rows="3"></textarea></label>
+            <label class="form-wide"><span>צורת צמיחה</span><input name="growthType" maxlength="300"></label>
           </div>
         </section>
         <section class="form-section">
           <div class="form-section-heading"><span>02</span><div><h2>תנאי גידול</h2><p>בחרו סוג ותכונות מתאימות, אם ידועים.</p></div></div>
           <div id="tag-fields"></div>
+          <label class="form-extra-field"><span>פירוט תנאי אור</span><input name="light" maxlength="300"></label>
           <label class="water-field"><span>רמת השקיה</span><select name="water"><option value="">לא צוינה</option><option value="1">מועטה</option><option value="2">בינונית</option><option value="3">תכופה</option></select></label>
         </section>
         <section class="form-section">
           <div class="form-section-heading"><span>03</span><div><h2 data-i18n="care">טיפול ופריחה</h2><p data-i18n="careNote">המידע יופיע בכרטיס ובחלון הפרטים.</p></div></div>
           <div class="form-grid">
             <label><span>עונת פריחה</span><input name="floweringHe" maxlength="300"></label>
-            <label><span>הוראות טיפול</span><textarea name="careHe" maxlength="2000" rows="4"></textarea></label>
+            <label><span>צבע פריחה</span><input name="flowerColor" maxlength="300"></label>
+            <label class="form-wide"><span>הערות והוראות טיפול</span><textarea name="careHe" maxlength="2000" rows="4"></textarea></label>
           </div>
         </section>
         <section class="form-section">

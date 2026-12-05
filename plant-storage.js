@@ -8,6 +8,7 @@ function isValidPlantData(plant, sample = false) {
   const bilingual = (value) => value && typeof value === "object" &&
     ["he", "en"].every((language) => typeof value[language] === "string");
   if (!["name", "description", "care", "flowering"].every((key) => bilingual(plant[key]))) return false;
+  if (!["light", "flowerColor", "growthType"].every((key) => plant[key] === undefined || typeof plant[key] === "string")) return false;
   if (!plant.name.he.trim() || typeof plant.botanical !== "string" || ![null, 1, 2, 3].includes(plant.water)) return false;
   if (!Array.isArray(plant.tags) || !plant.tags.every((tag) => typeof tag === "string" && Object.hasOwn(tags, tag))) return false;
   if (typeof plant.image !== "string") return false;
@@ -53,7 +54,7 @@ export function loadSampleEdits(storage = localStorage) {
   if (data === null) return [];
   const result = JSON.parse(data);
   if (!Array.isArray(result) ||
-      !result.every((plant) => isValidPlantData(plant, true) && plants.some((sample) => sample.id === plant.id)) ||
+      !result.every((plant) => isValidPlantData(plant, true) && !plant.id.startsWith("custom-")) ||
       new Set(result.map((plant) => plant.id)).size !== result.length) {
     throw new Error("Invalid saved plant edits");
   }

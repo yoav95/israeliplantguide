@@ -50,7 +50,10 @@ if (editId !== null) {
     form.elements.nameHe.value = editing.name.he;
     form.elements.botanical.value = editing.botanical;
     form.elements.descriptionHe.value = editing.description.he;
+    form.elements.growthType.value = editing.growthType || "";
+    form.elements.light.value = editing.light || "";
     form.elements.floweringHe.value = editing.flowering.he;
+    form.elements.flowerColor.value = editing.flowerColor || "";
     form.elements.careHe.value = editing.care.he;
     form.elements.water.value = editing.water === null ? "" : String(editing.water);
     tagFields.querySelectorAll("input").forEach((input) => { input.checked = editing.tags.includes(input.value); });
@@ -82,7 +85,10 @@ form.addEventListener("submit", async (event) => {
     name: { he: value("nameHe"), en: editing ? editing.name.en : "" },
     botanical: value("botanical"),
     description: { he: value("descriptionHe"), en: editing ? editing.description.en : "" },
+    growthType: value("growthType"),
+    light: value("light"),
     flowering: { he: value("floweringHe"), en: editing ? editing.flowering.en : "" },
+    flowerColor: value("flowerColor"),
     care: { he: value("careHe"), en: editing ? editing.care.en : "" },
     tags: data.getAll("tags"),
     water: value("water") ? Number(value("water")) : null,

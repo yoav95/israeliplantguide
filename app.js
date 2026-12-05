@@ -4,9 +4,8 @@ import { getPlantImageUrl, loadPlantCollection } from "./plant-storage.js";
 const translations = {
     storageError: "לא ניתן לקרוא את הכרטיסים השמורים בדפדפן. בדקו את נתוני האתר או את הרשאות האחסון.",
     catalogNote: "כל פינה קצת שונה. ההמלצות הן נקודת התחלה — התאימו את הטיפול לעונה ולתנאים אצלכם.",
-    sampleNote: "קטלוג לדוגמה · תמונות להמחשה",
     results: (count) => `${count} צמחים`, filteredResults: (count) => `${count} תוצאות`,
-    details: "פרטים", care: "הוראות טיפול", water: "השקיה", waterLevels: ["מועטה", "בינונית", "תכופה"],
+    details: "פרטים", care: "הערות והוראות טיפול", water: "השקיה", waterLevels: ["מועטה", "בינונית", "תכופה"],
     flowering: "עונת פריחה", floweringNote: "תקופות משוערות בישראל; משתנות לפי זן, אזור ותנאי גידול.",
     remove: "הסרת מסנן",
     imageUnavailable: "תמונת הצמח אינה זמינה", sampleImage: "תמונה להמחשה", allFilters: "כל המסננים שנבחרו חייבים להתאים.",
@@ -42,6 +41,12 @@ refreshCollection();
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 const imageAlt = (plant) => `${plant.name[language]}${plant.image.startsWith("photo-") ? ` — ${t("sampleImage")}` : ""}`;
 const editUrl = (plant) => `create.html?edit=${encodeURIComponent(plant.id)}`;
+const imageMarkup = (plant, width, quality, loading = "") => {
+  const url = getPlantImageUrl(plant, width, quality);
+  const position = plant.image.startsWith("photo-") ? (plants.find((sample) => sample.id === plant.id)?.position || "center") : "center";
+  return `<img ${url ? `src="${escapeHtml(url)}"` : "hidden"} alt="${escapeHtml(imageAlt(plant))}" ${loading} style="object-position:${position}"><span class="image-fallback" ${url ? "hidden" : ""}>${icon("leaf")}<span>${t("imageUnavailable")}</span></span>`;
+};
+const extraDetail = (label, value) => value ? `<p class="plant-extra"><strong>${label}:</strong> ${escapeHtml(value)}</p>` : "";
 let selected = new Set();
 let selectedType = null;
 let activePlant = null;
@@ -75,8 +80,7 @@ function renderPlants() {
   document.querySelector("#plant-grid").innerHTML = results.map((plant) => `
     <article class="plant-card">
       <button class="plant-image-button" type="button" data-plant="${escapeHtml(plant.id)}" aria-label="${t("details")}: ${escapeHtml(plant.name[language])}">
-        <img src="${escapeHtml(getPlantImageUrl(plant, 650, 80))}" alt="${escapeHtml(imageAlt(plant))}" loading="lazy" style="object-position:${plant.image.startsWith("photo-") ? (plants.find((sample) => sample.id === plant.id)?.position || "center") : "center"}">
-        <span class="image-fallback" hidden>${icon("leaf")}<span>${t("imageUnavailable")}</span></span>
+        ${imageMarkup(plant, 650, 80, 'loading="lazy"')}
         <span class="image-open" aria-hidden="true">↗</span>
       </button>
       <div class="card-content">${plant.botanical ? `<p class="botanical" lang="la" dir="ltr">${escapeHtml(plant.botanical)}</p>` : ""}<h3><button type="button" data-plant="${escapeHtml(plant.id)}">${escapeHtml(plant.name[language])}</button></h3>
@@ -101,8 +105,8 @@ function attachImageFallbacks() {
 
 function renderDialog(plant) {
   document.querySelector("#dialog-content").innerHTML = `
-    <div class="dialog-image"><img src="${escapeHtml(getPlantImageUrl(plant, 900, 85))}" alt="${escapeHtml(imageAlt(plant))}"><span class="image-fallback" hidden>${icon("leaf")}<span>${t("imageUnavailable")}</span></span></div>
-    <div class="dialog-copy">${plant.botanical ? `<p class="botanical" lang="la" dir="ltr">${escapeHtml(plant.botanical)}</p>` : ""}<h2 id="dialog-title">${escapeHtml(plant.name[language])}</h2>${plant.description[language] ? `<p>${escapeHtml(plant.description[language])}</p>` : ""}${plant.tags.length ? `<div class="plant-tags">${plant.tags.map((tag) => `<span>${icon(tags[tag].icon)}${tags[tag][language]}</span>`).join("")}</div>` : ""}${plant.flowering[language] ? `<p class="flowering-period">${icon("flower")}<span><strong>${t("flowering")}</strong>${escapeHtml(plant.flowering[language])}</span></p><small>${t("floweringNote")}</small>` : ""}${plant.care[language] ? `<h3>${t("care")}</h3><p>${escapeHtml(plant.care[language])}</p>` : ""}${plant.water !== null ? `<p class="dialog-water">${icon("water")}${t("water")}: ${t("waterLevels")[plant.water - 1]}</p>` : ""}<a class="edit-button dialog-edit" href="${editUrl(plant)}">עריכת הכרטיס</a><small>${t("catalogNote")} ${t("sampleNote")}</small></div>`;
+    <div class="dialog-image">${imageMarkup(plant, 900, 85)}</div>
+    <div class="dialog-copy">${plant.botanical ? `<p class="botanical" lang="la" dir="ltr">${escapeHtml(plant.botanical)}</p>` : ""}<h2 id="dialog-title">${escapeHtml(plant.name[language])}</h2>${plant.description[language] ? `<p>${escapeHtml(plant.description[language])}</p>` : ""}${plant.tags.length ? `<div class="plant-tags">${plant.tags.map((tag) => `<span>${icon(tags[tag].icon)}${tags[tag][language]}</span>`).join("")}</div>` : ""}${extraDetail("צורת צמיחה", plant.growthType)}${extraDetail("תנאי אור", plant.light)}${plant.flowering[language] ? `<p class="flowering-period">${icon("flower")}<span><strong>${t("flowering")}</strong>${escapeHtml(plant.flowering[language])}</span></p><small>${t("floweringNote")}</small>` : ""}${extraDetail("צבע פריחה", plant.flowerColor)}${plant.care[language] ? `<h3>${t("care")}</h3><p>${escapeHtml(plant.care[language])}</p>` : ""}${plant.water !== null ? `<p class="dialog-water">${icon("water")}${t("water")}: ${t("waterLevels")[plant.water - 1]}</p>` : ""}<a class="edit-button dialog-edit" href="${editUrl(plant)}">עריכת הכרטיס</a><small>${t("catalogNote")}</small></div>`;
   attachImageFallbacks();
 }
 
