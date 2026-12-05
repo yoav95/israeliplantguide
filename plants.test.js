@@ -1,13 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { getPlants, plants } from "./plants.js";
 
-test("the supplied collection replaces the sample plants without invented photos or watering", () => {
+test("the supplied collection uses uploaded repository photos without invented watering", () => {
   assert.equal(plants.length, 55);
   assert.equal(new Set(plants.map((plant) => plant.id)).size, 55);
-  assert.ok(plants.every((plant) => plant.image === "" && plant.water === null));
+  assert.ok(plants.every((plant) => plant.water === null));
+  const photographed = plants.filter((plant) => plant.image);
+  assert.equal(photographed.length, 54);
+  assert.ok(photographed.every((plant) => plant.image.startsWith("/images/uploads/") &&
+    existsSync(new URL(`.${plant.image}`, import.meta.url))));
   assert.equal(plants.some((plant) => plant.id === "olive"), false);
   const unknown = plants.find((plant) => plant.name.he === "מורדניה");
+  assert.equal(unknown.image, "");
   assert.equal(unknown.botanical, "");
   assert.equal(unknown.flowering.he, "");
   assert.equal(unknown.care.he, "מומלץ לאמת את שם הצמח.");

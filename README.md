@@ -36,6 +36,7 @@ Localhost allows editing without sign-in; `?firebase=1` enables Google sign-in l
 1. Sign in on the hosted guide, then create, edit, or delete cards. These are **drafts saved only in that browser and device**, not automatic updates for other visitors. Clearing browser storage removes unpublished drafts.
 2. For a new hosted photo, put the file under `images` in the local repository and enter its path in the editor, for example `/images/my-plant.jpg`. The local development server also supports uploads to `images/uploads`; the hosted site does not upload files.
 3. Click **ייצוא האוסף לפרסום** on the guide in the browser where you edited. Replace the repository's `plants.json` with the downloaded file. The export includes additions, edits, and deletions; all photo references must be repository-local paths.
+   Published photo links come from `plants.json`. Uploading a photo file alone does not link it to a published card; browser-local photo selections must also be exported into the catalog.
 4. Commit and push the updated catalog and any new photos to `https://github.com/yoav95/israeliplantguide`, then deploy:
 
 ```sh

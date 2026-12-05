@@ -76,7 +76,7 @@ test("editing custom and sample plants persists without duplicating or modifying
   assert.equal(plants.find((item) => item.id === sample.id).name.he, "תפוז סיני");
   assert.equal(collection.find((item) => item.id === plant.id).name.en, "Oak");
   assert.equal(getPlantImageUrl(sampleEdit, 650, 80), image);
-  assert.equal(getPlantImageUrl(sample, 650, 80), "");
+  assert.equal(getPlantImageUrl(sample, 650, 80), sample.image);
   assert.throws(() => updatePlant({ ...plant, id: "custom-missing" }, storage), /not found/);
 });
 
