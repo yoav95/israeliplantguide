@@ -3,14 +3,20 @@ import assert from "node:assert/strict";
 import { getPlants, plants } from "./plants.js";
 
 test("the supplied collection replaces the sample plants without invented photos or watering", () => {
-  assert.equal(plants.length, 42);
-  assert.equal(new Set(plants.map((plant) => plant.id)).size, 42);
+  assert.equal(plants.length, 45);
+  assert.equal(new Set(plants.map((plant) => plant.id)).size, 45);
   assert.ok(plants.every((plant) => plant.image === "" && plant.water === null));
   assert.equal(plants.some((plant) => plant.id === "olive"), false);
   const unknown = plants.find((plant) => plant.name.he === "מורדניה");
   assert.equal(unknown.botanical, "");
   assert.equal(unknown.flowering.he, "");
   assert.equal(unknown.care.he, "מומלץ לאמת את שם הצמח.");
+});
+
+test("the added plant records remain available alongside the existing catalog", () => {
+  for (const name of ["לגרסטרמיה הודית", "שיח אברהם מצוי", "ליריופה"]) {
+    assert.ok(plants.some((plant) => plant.name.he === name));
+  }
 });
 
 test("searches names, botanical names and the supplied descriptive fields", () => {
@@ -26,6 +32,11 @@ test("combines type and lighting filters using the supplied conditions", () => {
   assert.deepEqual(getPlants({ selected: ["shrubs", "sun"], query: "ברונפלסיה" }), []);
   assert.deepEqual(getPlants({ selected: ["plants", "shaded"], query: "מורדניה" }).map((plant) => plant.name.he), ["מורדניה"]);
   assert.deepEqual(getPlants({ selected: ["trees", "shade"], query: "תפוז סיני" }), []);
+});
+
+test("filters spreading and trailing plants together with lighting", () => {
+  assert.deepEqual(getPlants({ selected: ["spreading"] }).map((plant) => plant.name.he), ["פלקטרנטוס רוי גולד", "וינקה מג'ור"]);
+  assert.deepEqual(getPlants({ selected: ["spreading", "shaded"] }).map((plant) => plant.name.he), ["וינקה מג'ור"]);
 });
 
 test("sorts by localized name without changing recommended order", () => {

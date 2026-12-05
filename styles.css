@@ -36,7 +36,7 @@ h2{font-size:32px;line-height:1.3;letter-spacing:-.8px;font-weight:600;margin:9p
 .text-button{border:0;background:none;color:#65785b;text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:6px 0}
 #filter-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin-top:10px}
 .type-filters,.lighting-filters{grid-column:1/-1}
-.type-filters .filter-options{grid-template-columns:repeat(5,minmax(0,1fr))}
+.type-filters .filter-options{grid-template-columns:repeat(6,minmax(0,1fr))}
 .lighting-filters .filter-options{grid-template-columns:repeat(4,minmax(0,1fr))}
 fieldset{border:0;padding:0;margin:0;min-width:0}
 .filter-options{display:grid;gap:7px}
@@ -57,8 +57,6 @@ legend{padding:0;margin:0 0 7px;font-size:11px;color:var(--muted)}
 .match-note{grid-column:1/-1;font-size:10px;color:var(--muted);line-height:1.5;margin:0}
 .catalog-toolbar{display:flex;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:16px;gap:10px}
 #results-count{margin:0;font-size:13px;color:#67745e}
-.sort-label{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;color:#707c65}
-.sort-label select{background:transparent;color:var(--ink);border:0;font-size:12px;max-width:160px;padding:6px 0;cursor:pointer}
 .plant-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .plant-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white;min-width:0;transition:box-shadow .25s,transform .25s}
 .plant-card:hover{box-shadow:0 9px 26px #244b380b;transform:translateY(-3px)}
@@ -79,9 +77,11 @@ legend{padding:0;margin:0 0 7px;font-size:11px;color:var(--muted)}
 .flowering-period{display:flex;align-items:flex-start;gap:7px;margin:13px 0 0;color:#76816c;font-size:11px;line-height:1.6}
 .flowering-period svg{width:15px;height:15px;margin-top:2px;color:#a07e94}
 .flowering-period strong{display:block;font-size:10px;font-weight:500;color:#9b7b91;margin-bottom:2px}
-.card-bottom{margin-top:16px;min-height:44px;border-top:1px solid #eef0e7;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.card-bottom{margin-top:16px;min-height:44px;border-top:1px solid #eef0e7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
 .card-actions{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
 .edit-button{font-size:12px;color:#65785b;text-decoration:underline;text-underline-offset:3px}
+.delete-button{border:0;background:none;color:#a34838;padding:8px 0;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.dialog-actions{display:flex;align-items:center;gap:20px}
 .dialog-edit{display:inline-block;margin:12px 0}
 .water-label{display:flex;align-items:center;gap:4px;color:#72837d;font-size:11px}
 .water-label svg{width:12px;height:12px;color:#8aa3a0}
@@ -179,8 +179,6 @@ dialog::backdrop{background:#10241db3;backdrop-filter:blur(4px)}
   .catalog-layout{gap:12px;min-width:0}
   .catalog{min-width:0}
   .catalog-toolbar{margin-bottom:12px;gap:8px}
-  .sort-label{font-size:11px}
-  .sort-label select{font-size:12px;min-height:44px;max-width:145px}
   .active-chip{min-height:44px;font-size:12px}
   .plant-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .plant-card{display:flex;flex-direction:column}
@@ -195,6 +193,7 @@ dialog::backdrop{background:#10241db3;backdrop-filter:blur(4px)}
   .card-bottom{margin-top:12px;min-height:48px}
   .details-button{min-height:44px;font-size:12px;gap:5px}
   .edit-button{display:inline-flex;align-items:center;min-height:44px}
+  .delete-button{min-height:44px}
   .water-label{font-size:10px}
   .empty-state{padding:35px 16px}
   dialog{width:100%;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:18px 18px 0 0}
@@ -204,5 +203,5 @@ dialog::backdrop{background:#10241db3;backdrop-filter:blur(4px)}
   .dialog-copy>p{font-size:14px}
   footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}
 }
-@media(max-width:380px){main{padding:0 12px}.plant-grid{gap:10px}.card-content{padding:10px 8px 0}.card-content h3{font-size:18px}.sort-label{gap:3px}.sort-label select{max-width:135px}.water-label svg{display:none}}
+@media(max-width:380px){main{padding:0 12px}.plant-grid{gap:10px}.card-content{padding:10px 8px 0}.card-content h3{font-size:18px}.water-label svg{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}

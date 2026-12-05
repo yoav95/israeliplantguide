@@ -1,9 +1,13 @@
 export const filterGroups = [
-  { title: { he: "1. בחרו סוג צמח", en: "1. Choose a plant type" }, input: "radio", keys: ["trees", "shrubs", "plants", "flowers", "climbers"] },
+  { title: { he: "1. בחרו סוג צמח", en: "1. Choose a plant type" }, input: "radio", keys: ["trees", "shrubs", "plants", "flowers", "climbers", "spreading"] },
   { title: { he: "2. בחרו תנאי אור", en: "2. Choose lighting" }, input: "checkbox", keys: ["sun", "partial", "shade", "shaded"] },
 ];
 
 export const tags = {
+  spreading: {
+    he: "צמחים משתרעים ונשפכים", en: "Spreading and trailing plants", icon: "leaf",
+    description: { he: "צמחים שגדלים לרוחב, מכסים את הקרקע או נשפכים מעבר לשולי עציץ ואדנית.", en: "Plants that grow outward, cover the ground, or trail over the edge of a pot or planter." },
+  },
   climbers: {
     he: "מטפסים", en: "Climbing plants", icon: "leaf",
     description: { he: "צמחים שגדלים כלפי מעלה בעזרת תמיכה, סבכה או עמוד. התאימו את התמיכה לשיטת הטיפוס ולגודל הצמח.", en: "Plants that grow upward with support, a trellis, or a pole. Match the support to their climbing habit and mature size." },
@@ -178,7 +182,8 @@ export const plants = [
     "tags": [
       "plants",
       "shade",
-      "partial"
+      "partial",
+      "spreading"
     ],
     "water": null,
     "image": ""
@@ -240,7 +245,8 @@ export const plants = [
       "plants",
       "flowers",
       "shaded",
-      "partial"
+      "partial",
+      "spreading"
     ],
     "water": null,
     "image": ""
@@ -1353,6 +1359,104 @@ export const plants = [
       "plants",
       "flowers",
       "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-לגרסטרמיה הודית",
+    "name": {
+      "he": "לגרסטרמיה הודית",
+      "en": "Crape Myrtle"
+    },
+    "botanical": "Lagerstroemia indica",
+    "description": {
+      "he": "עץ קטן או שיח גדול, נשיר, בעל גזע פיסולי וקליפה חלקה ודקורטיבית. מתכסה באשכולות פריחה גדולים ובולטים בקיץ.",
+      "en": "A small deciduous tree or large shrub with a sculptural trunk and attractive smooth bark. Produces large, showy flower clusters in summer."
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "קיץ עד תחילת הסתיו",
+      "en": "Summer to early autumn"
+    },
+    "flowerColor": "ורוד, סגול, אדום ולבן",
+    "growthType": "עץ קטן או שיח גדול, נשיר",
+    "care": {
+      "he": "מתאים לאקלים הישראלי וזקוק לשמש מלאה כדי לפרוח היטב. יש לשתול בקרקע מנוקזת ולהשקות באופן סדיר, במיוחד בתקופת הצמיחה והפריחה. גיזום נכון בסוף החורף יכול לעודד צמיחה ופריחה.",
+      "en": "Well suited to the Israeli climate and needs full sun for abundant flowering. Plant in well-drained soil and water regularly, especially during active growth and flowering. Appropriate late-winter pruning can encourage new growth and flowering."
+    },
+    "tags": [
+      "trees",
+      "flowers",
+      "sun",
+      "garden"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-שיח אברהם מצוי",
+    "name": {
+      "he": "שיח אברהם מצוי",
+      "en": "Chaste Tree"
+    },
+    "botanical": "Vitex agnus-castus",
+    "description": {
+      "he": "שיח גדול או עץ קטן נשיר, בעל עלים מאוצבעים וריחניים ואשכולות פריחה סגולים ועדינים. מושך דבורים ומאביקים ומתאים במיוחד לגינות ים תיכוניות.",
+      "en": "A large deciduous shrub or small tree with aromatic, hand-shaped leaves and delicate clusters of purple flowers. Attracts bees and other pollinators and suits Mediterranean gardens."
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": "Spring to summer"
+    },
+    "flowerColor": "סגול, ורוד ולבן",
+    "growthType": "שיח גדול או עץ קטן, נשיר",
+    "care": {
+      "he": "צמח חסון וחסכוני במים לאחר התבססות. מתאים למגוון קרקעות ולתנאי האקלים בארץ. מומלץ לשתול בשמש מלאה ולגזום בסוף החורף לפי הצורך לעיצוב הצמח ולעידוד צימוח חדש.",
+      "en": "A tough, drought-tolerant plant once established. Adaptable to various soil types and Israeli growing conditions. Plant in full sun and prune in late winter as needed to shape the plant and encourage new growth."
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun",
+      "garden",
+      "drought",
+      "fragrant"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-ליריופה",
+    "name": {
+      "he": "ליריופה",
+      "en": "Lilyturf"
+    },
+    "botanical": "Liriope muscari",
+    "description": {
+      "he": "צמח עשבוני רב שנתי ירוק-עד, בעל עלים צרים וארוכים המזכירים דשא. יוצר גושים צפופים ומוציא עמודי פריחה עם פרחים קטנים בגווני סגול.",
+      "en": "An evergreen perennial with long, narrow, grass-like leaves. Forms dense clumps and produces upright flower spikes with small purple blossoms."
+    },
+    "light": "חצי צל עד צל מלא",
+    "flowering": {
+      "he": "קיץ עד סתיו",
+      "en": "Summer to autumn"
+    },
+    "flowerColor": "סגול ולבנדר",
+    "growthType": "עשבוני רב שנתי, יוצר גושים",
+    "care": {
+      "he": "צמח עמיד ונוח לגידול, מתאים במיוחד לערוגות מוצלות, לשולי שבילים ולכיסוי קרקע. מעדיף קרקע מנוקזת והשקיה סדירה בתקופת ההתבססות. לאחר התבססות מסוגל להתמודד גם עם תקופות יובש. גיזום העלים הישנים בסוף החורף מעודד התחדשות.",
+      "en": "A hardy, low-maintenance plant, especially suitable for shaded beds, pathway borders and ground cover. Prefers well-drained soil and regular watering while establishing. Becomes drought tolerant once established. Cutting back old foliage in late winter encourages fresh growth."
+    },
+    "tags": [
+      "plants",
+      "flowers",
+      "shaded",
+      "shade",
+      "partial",
+      "garden",
+      "drought"
     ],
     "water": null,
     "image": ""

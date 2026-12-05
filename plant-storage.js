@@ -2,6 +2,7 @@ import { plants, tags } from "./plants.js";
 
 const storageKey = "plant-guide-custom-plants";
 const editsKey = "plant-guide-sample-edits";
+const deletedKey = "plant-guide-deleted-catalog-plants";
 
 function isValidPlantData(plant, sample = false) {
   if (!plant || typeof plant !== "object" || typeof plant.id !== "string") return false;
@@ -9,6 +10,7 @@ function isValidPlantData(plant, sample = false) {
     ["he", "en"].every((language) => typeof value[language] === "string");
   if (!["name", "description", "care", "flowering"].every((key) => bilingual(plant[key]))) return false;
   if (!["light", "flowerColor", "growthType"].every((key) => plant[key] === undefined || typeof plant[key] === "string")) return false;
+  if (plant.catalogTypeVersion !== undefined && (!Number.isInteger(plant.catalogTypeVersion) || plant.catalogTypeVersion < 0)) return false;
   if (!plant.name.he.trim() || typeof plant.botanical !== "string" || ![null, 1, 2, 3].includes(plant.water)) return false;
   if (!Array.isArray(plant.tags) || !plant.tags.every((tag) => typeof tag === "string" && Object.hasOwn(tags, tag))) return false;
   if (typeof plant.image !== "string") return false;
@@ -61,18 +63,39 @@ export function loadSampleEdits(storage = localStorage) {
   return result;
 }
 
+function loadDeletedPlants(storage) {
+  const data = storage.getItem(deletedKey);
+  if (data === null) return [];
+  const result = JSON.parse(data);
+  if (!Array.isArray(result) || !result.every((id) => typeof id === "string" && id.length > 0) ||
+      new Set(result).size !== result.length) {
+    throw new Error("Invalid deleted plant data");
+  }
+  return result;
+}
+
 export function loadPlantCollection(storage = localStorage) {
   const edits = new Map(loadSampleEdits(storage).map((plant) => [plant.id, plant]));
-  return [...plants.map((plant) => edits.get(plant.id) || plant), ...loadCustomPlants(storage)];
+  const deleted = new Set(loadDeletedPlants(storage));
+  return [...plants.filter((plant) => !deleted.has(plant.id)).map((plant) => {
+    const edited = edits.get(plant.id);
+    if (!edited) return plant;
+    if ((edited.catalogTypeVersion ?? 0) < 1 && plant.tags.includes("spreading") && !edited.tags.includes("spreading")) {
+      return { ...edited, tags: [...edited.tags, "spreading"] };
+    }
+    return edited;
+  }), ...loadCustomPlants(storage)];
 }
 
 export function updatePlant(plant, storage = localStorage) {
   if (plants.some((sample) => sample.id === plant.id)) {
     if (!isValidPlantData(plant, true)) throw new Error("Invalid plant");
+    if (loadDeletedPlants(storage).includes(plant.id)) throw new Error("Plant not found");
     const edits = loadSampleEdits(storage);
     const index = edits.findIndex((item) => item.id === plant.id);
-    if (index === -1) edits.push(plant);
-    else edits[index] = plant;
+    const updated = { ...plant, catalogTypeVersion: 1 };
+    if (index === -1) edits.push(updated);
+    else edits[index] = updated;
     storage.setItem(editsKey, JSON.stringify(edits));
     return;
   }
@@ -82,4 +105,14 @@ export function updatePlant(plant, storage = localStorage) {
   if (index === -1) throw new Error("Plant not found");
   saved[index] = plant;
   storage.setItem(storageKey, JSON.stringify(saved));
+}
+
+export function deletePlant(id, storage = localStorage) {
+  if (!loadPlantCollection(storage).some((plant) => plant.id === id)) throw new Error("Plant not found");
+  if (plants.some((plant) => plant.id === id)) {
+    storage.setItem(deletedKey, JSON.stringify([...loadDeletedPlants(storage), id]));
+  } else {
+    const saved = loadCustomPlants(storage);
+    storage.setItem(storageKey, JSON.stringify(saved.filter((plant) => plant.id !== id)));
+  }
 }

@@ -1,5 +1,5 @@
 import { plants, tags, filterGroups, getPlants } from "./plants.js";
-import { getPlantImageUrl, loadPlantCollection } from "./plant-storage.js";
+import { deletePlant, getPlantImageUrl, loadPlantCollection } from "./plant-storage.js";
 
 const translations = {
     storageError: "לא ניתן לקרוא את הכרטיסים השמורים בדפדפן. בדקו את נתוני האתר או את הרשאות האחסון.",
@@ -51,7 +51,6 @@ let selected = new Set();
 let selectedType = null;
 let activePlant = null;
 const search = document.querySelector("#search");
-const sort = document.querySelector("#sort");
 const dialog = document.querySelector("#plant-dialog");
 const t = (key) => translations[key];
 
@@ -74,7 +73,7 @@ function renderExplanation() {
 function renderPlants() {
   renderExplanation();
   document.querySelector(".lighting-filters").hidden = !selectedType;
-  const results = getPlants({ query: search.value, selected: selectedType ? [selectedType, ...selected] : [], sort: sort.value, language, collection });
+  const results = getPlants({ query: search.value, selected: selectedType ? [selectedType, ...selected] : [], language, collection });
   document.querySelector("#results-count").textContent = t(selected.size || search.value.trim() ? "filteredResults" : "results")(results.length);
   document.querySelector("#active-filters").innerHTML = [...selected].map((key) => `<button class="active-chip" type="button" data-remove="${key}" aria-label="${t("remove")}: ${tags[key][language]}">${tags[key][language]} <span aria-hidden="true">×</span></button>`).join("");
   document.querySelector("#plant-grid").innerHTML = results.map((plant) => `
@@ -86,7 +85,7 @@ function renderPlants() {
       <div class="card-content">${plant.botanical ? `<p class="botanical" lang="la" dir="ltr">${escapeHtml(plant.botanical)}</p>` : ""}<h3><button type="button" data-plant="${escapeHtml(plant.id)}">${escapeHtml(plant.name[language])}</button></h3>
       ${plant.tags.length ? `<div class="plant-tags">${plant.tags.slice(0, 3).map((tag) => `<span>${icon(tags[tag].icon)}${tags[tag][language]}</span>`).join("")}</div>` : ""}
       ${plant.flowering[language] ? `<p class="flowering-period">${icon("flower")}<span><strong>${t("flowering")}</strong>${escapeHtml(plant.flowering[language])}</span></p>` : ""}
-      <div class="card-bottom">${plant.water !== null ? `<span class="water-label">${icon("water")}${t("waterLevels")[plant.water - 1]}</span>` : ""}<div class="card-actions"><a class="edit-button" href="${editUrl(plant)}" aria-label="עריכת ${escapeHtml(plant.name[language])}">עריכה</a><button type="button" class="details-button" data-plant="${escapeHtml(plant.id)}">${t("details")}<span class="direction-arrow" aria-hidden="true">←</span></button></div></div></div>
+      <div class="card-bottom">${plant.water !== null ? `<span class="water-label">${icon("water")}${t("waterLevels")[plant.water - 1]}</span>` : ""}<div class="card-actions"><a class="edit-button" href="${editUrl(plant)}" aria-label="עריכת ${escapeHtml(plant.name[language])}">עריכה</a><button class="delete-button" type="button" data-delete="${escapeHtml(plant.id)}" aria-label="מחיקת ${escapeHtml(plant.name[language])}">מחיקה</button><button type="button" class="details-button" data-plant="${escapeHtml(plant.id)}">${t("details")}<span class="direction-arrow" aria-hidden="true">←</span></button></div></div></div>
     </article>`).join("");
   document.querySelector("#empty-state").hidden = results.length !== 0;
   attachImageFallbacks();
@@ -106,7 +105,7 @@ function attachImageFallbacks() {
 function renderDialog(plant) {
   document.querySelector("#dialog-content").innerHTML = `
     <div class="dialog-image">${imageMarkup(plant, 900, 85)}</div>
-    <div class="dialog-copy">${plant.botanical ? `<p class="botanical" lang="la" dir="ltr">${escapeHtml(plant.botanical)}</p>` : ""}<h2 id="dialog-title">${escapeHtml(plant.name[language])}</h2>${plant.description[language] ? `<p>${escapeHtml(plant.description[language])}</p>` : ""}${plant.tags.length ? `<div class="plant-tags">${plant.tags.map((tag) => `<span>${icon(tags[tag].icon)}${tags[tag][language]}</span>`).join("")}</div>` : ""}${extraDetail("צורת צמיחה", plant.growthType)}${extraDetail("תנאי אור", plant.light)}${plant.flowering[language] ? `<p class="flowering-period">${icon("flower")}<span><strong>${t("flowering")}</strong>${escapeHtml(plant.flowering[language])}</span></p><small>${t("floweringNote")}</small>` : ""}${extraDetail("צבע פריחה", plant.flowerColor)}${plant.care[language] ? `<h3>${t("care")}</h3><p>${escapeHtml(plant.care[language])}</p>` : ""}${plant.water !== null ? `<p class="dialog-water">${icon("water")}${t("water")}: ${t("waterLevels")[plant.water - 1]}</p>` : ""}<a class="edit-button dialog-edit" href="${editUrl(plant)}">עריכת הכרטיס</a><small>${t("catalogNote")}</small></div>`;
+    <div class="dialog-copy">${plant.botanical ? `<p class="botanical" lang="la" dir="ltr">${escapeHtml(plant.botanical)}</p>` : ""}<h2 id="dialog-title">${escapeHtml(plant.name[language])}</h2>${plant.description[language] ? `<p>${escapeHtml(plant.description[language])}</p>` : ""}${plant.tags.length ? `<div class="plant-tags">${plant.tags.map((tag) => `<span>${icon(tags[tag].icon)}${tags[tag][language]}</span>`).join("")}</div>` : ""}${extraDetail("צורת צמיחה", plant.growthType)}${extraDetail("תנאי אור", plant.light)}${plant.flowering[language] ? `<p class="flowering-period">${icon("flower")}<span><strong>${t("flowering")}</strong>${escapeHtml(plant.flowering[language])}</span></p><small>${t("floweringNote")}</small>` : ""}${extraDetail("צבע פריחה", plant.flowerColor)}${plant.care[language] ? `<h3>${t("care")}</h3><p>${escapeHtml(plant.care[language])}</p>` : ""}${plant.water !== null ? `<p class="dialog-water">${icon("water")}${t("water")}: ${t("waterLevels")[plant.water - 1]}</p>` : ""}<div class="dialog-actions"><a class="edit-button dialog-edit" href="${editUrl(plant)}">עריכת הכרטיס</a><button type="button" class="delete-button" data-delete="${escapeHtml(plant.id)}">מחיקת הכרטיס</button></div><p id="delete-error" class="form-message error" role="alert" hidden></p><small>${t("catalogNote")}</small></div>`;
   attachImageFallbacks();
 }
 
@@ -122,13 +121,11 @@ function reset() {
   selected.clear();
   selectedType = null;
   search.value = "";
-  sort.value = "recommended";
   renderFilters();
   renderPlants();
 }
 
 search.addEventListener("input", renderPlants);
-sort.addEventListener("change", renderPlants);
 document.querySelector("#filter-groups").addEventListener("change", (event) => {
   if (!(event.target instanceof HTMLInputElement)) return;
   if (event.target.type === "radio") {
@@ -154,7 +151,30 @@ document.querySelector("#active-filters").addEventListener("click", (event) => {
 });
 document.querySelector("#clear-filters").addEventListener("click", reset);
 document.querySelector("#reset-search").addEventListener("click", () => { reset(); search.focus(); });
+function handleDelete(button) {
+  const plant = collection.find((item) => item.id === button.dataset.delete);
+  if (!plant) return;
+  if (!window.confirm(`למחוק את ${plant.name[language]} מהמדריך בדפדפן הזה? קובצי תמונה שהועלו יישארו בתיקיית התמונות.`)) return;
+  try {
+    deletePlant(plant.id);
+    activePlant = null;
+    if (dialog.open) dialog.close();
+    refreshCollection();
+    render();
+    search.focus();
+  } catch (error) {
+    console.error("Unable to delete plant:", error);
+    const message = dialog.open ? document.querySelector("#delete-error") : document.querySelector("#storage-error");
+    message.textContent = "לא ניתן למחוק את הכרטיס. בדקו את נתוני האתר או את הרשאות האחסון ונסו שוב.";
+    message.hidden = false;
+  }
+}
 document.querySelector("#plant-grid").addEventListener("click", (event) => {
+  const deleteButton = event.target.closest("[data-delete]");
+  if (deleteButton) {
+    handleDelete(deleteButton);
+    return;
+  }
   const button = event.target.closest("[data-plant]");
   if (!button) return;
   activePlant = collection.find((plant) => plant.id === button.dataset.plant);
@@ -163,6 +183,11 @@ document.querySelector("#plant-grid").addEventListener("click", (event) => {
 });
 document.querySelector("#close-dialog").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
+  const deleteButton = event.target.closest("[data-delete]");
+  if (deleteButton) {
+    handleDelete(deleteButton);
+    return;
+  }
   if (event.target !== dialog) return;
   const bounds = dialog.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();

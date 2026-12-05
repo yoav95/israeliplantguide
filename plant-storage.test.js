@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getPlants, plants } from "./plants.js";
-import { getPlantImageUrl, loadCustomPlants, loadPlantCollection, saveCustomPlant, updatePlant } from "./plant-storage.js";
+import { deletePlant, getPlantImageUrl, loadCustomPlants, loadPlantCollection, saveCustomPlant, updatePlant } from "./plant-storage.js";
 
 function memoryStorage(initial = null) {
   const values = new Map();
@@ -46,6 +46,49 @@ test("editing custom and sample plants persists without duplicating or modifying
   assert.throws(() => updatePlant({ ...plant, id: "custom-missing" }, storage), /not found/);
 });
 
+test("deleting a custom plant preserves other cards and rejects stale edits", () => {
+  const storage = memoryStorage();
+  const other = { ...plant, id: "custom-other" };
+  saveCustomPlant(plant, storage);
+  saveCustomPlant(other, storage);
+  deletePlant(plant.id, storage);
+  assert.deepEqual(loadCustomPlants(storage), [other]);
+  assert.equal(loadPlantCollection(storage).some((item) => item.id === plant.id), false);
+  assert.throws(() => updatePlant(plant, storage), /not found/);
+  assert.throws(() => deletePlant(plant.id, storage), /not found/);
+});
+
+test("deleting a catalog plant survives reload, preserves edits, and rejects stale edits", () => {
+  const storage = memoryStorage();
+  const sample = plants[0];
+  const edited = { ...sample, name: { ...sample.name, he: "ערוך" } };
+  updatePlant(edited, storage);
+  const savedEdits = storage.getItem("plant-guide-sample-edits");
+  deletePlant(sample.id, storage);
+  assert.equal(loadPlantCollection(storage).some((item) => item.id === sample.id), false);
+  assert.equal(loadPlantCollection(storage).length, plants.length - 1);
+  assert.equal(storage.getItem("plant-guide-sample-edits"), savedEdits);
+  assert.ok(plants.some((item) => item.id === sample.id));
+  assert.throws(() => updatePlant(edited, storage), /not found/);
+  assert.throws(() => deletePlant(sample.id, storage), /not found/);
+  assert.equal(storage.getItem("plant-guide-sample-edits"), savedEdits);
+});
+
+test("failed deletion and corrupt tombstones do not overwrite saved data", () => {
+  const storage = memoryStorage();
+  saveCustomPlant(plant, storage);
+  const saved = storage.getItem();
+  const failingStorage = { ...storage, setItem: () => { throw new Error("Storage unavailable"); } };
+  assert.throws(() => deletePlant(plant.id, failingStorage), /Storage unavailable/);
+  assert.throws(() => deletePlant(plants[0].id, failingStorage), /Storage unavailable/);
+  assert.equal(storage.getItem(), saved);
+  assert.equal(storage.getItem("plant-guide-deleted-catalog-plants"), null);
+  storage.setItem("plant-guide-deleted-catalog-plants", JSON.stringify(["duplicate", "duplicate"]));
+  assert.throws(() => deletePlant(plant.id, storage), /Invalid deleted plant data/);
+  assert.throws(() => updatePlant(plants[0], storage), /Invalid deleted plant data/);
+  assert.equal(storage.getItem(), saved);
+});
+
 test("edits to removed sample plants are retained without hiding the new catalog or user cards", () => {
   const storage = memoryStorage();
   const legacy = { ...plant, id: "olive", image: "photo-1441974231531-c6227db76b6e" };
@@ -57,6 +100,26 @@ test("edits to removed sample plants are retained without hiding the new catalog
   assert.equal(collection.some((item) => item.id === "custom-oak"), true);
   updatePlant({ ...plants[0], light: "צל", flowerColor: "", growthType: "" }, storage);
   assert.ok(JSON.parse(storage.getItem("plant-guide-sample-edits")).some((item) => item.id === "olive"));
+});
+
+test("older catalog edits gain the new type while later edits can remove it", () => {
+  const storage = memoryStorage();
+  const sample = plants.find((item) => item.name.he === "וינקה מג'ור");
+  const oldEdit = { ...sample, tags: sample.tags.filter((tag) => tag !== "spreading"), image: "https://example.com/photo.jpg" };
+  storage.setItem("plant-guide-sample-edits", JSON.stringify([oldEdit]));
+  const migrated = loadPlantCollection(storage).find((item) => item.id === sample.id);
+  assert.ok(migrated.tags.includes("spreading"));
+  assert.equal(migrated.image, oldEdit.image);
+  updatePlant({ ...migrated, tags: migrated.tags.filter((tag) => tag !== "spreading") }, storage);
+  const updated = loadPlantCollection(storage).find((item) => item.id === sample.id);
+  assert.equal(updated.tags.includes("spreading"), false);
+  assert.equal(updated.image, oldEdit.image);
+});
+
+test("custom cards can be assigned the spreading and trailing type", () => {
+  const storage = memoryStorage();
+  saveCustomPlant({ ...plant, tags: ["spreading", "shaded"] }, storage);
+  assert.deepEqual(getPlants({ collection: loadCustomPlants(storage), selected: ["spreading", "shaded"] }).map((item) => item.id), ["custom-oak"]);
 });
 
 test("invalid or corrupt stored cards cannot be saved over", () => {
