@@ -48,6 +48,7 @@ Visitors see the updated catalog after deployment and refreshing. Catalog JSON a
 ## Plant collection
 
 `plants.json` is the source of truth for the catalog and user-created cards. `plants.js` supplies tag definitions, filters, and search behavior. Only the name is required when creating a card. Photos are JPG, PNG, GIF, or WebP up to 5 MB.
+The guide and editor load the catalog with an ordinary JSON request rather than JSON module import attributes, which older mobile browsers cannot parse. Loading failures display a message instead of silently leaving the catalog empty.
 
 Choose a plant type to reveal lighting filters. All selected lighting filters must match. Search matches names, descriptions, lighting, flower colors, growth types, and tags. Missing plant details are omitted; supplied English and botanical names are searchable.
 

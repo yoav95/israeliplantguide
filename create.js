@@ -1,4 +1,4 @@
-import { filterGroups, tags } from "./plants.js";
+import { filterGroups, tags, loadCatalog } from "./plants.js";
 import { getPlantImageUrl, isRepositoryImagePath, loadPlantCollection, saveCustomPlant, updatePlant } from "./plant-storage.js";
 import { isLocalDevelopment } from "./auth.js";
 import { setupAuthControls } from "./auth-ui.js";
@@ -83,6 +83,7 @@ setupAuthControls("auth-button", "auth-status", (state) => {
 
 async function loadEditor() {
   try {
+    await loadCatalog();
     populateEditor(loadPlantCollection().find((plant) => plant.id === editId));
     repositoryReady = true;
   } catch (error) {

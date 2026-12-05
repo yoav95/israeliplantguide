@@ -1,7 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { getPlants, plants, setPlants } from "./plants.js";
 import { deletePlant, exportPlantCollection, getPlantImageUrl, loadCustomPlants, loadPlantCollection, saveCustomPlant, updatePlant } from "./plant-storage.js";
+
+setPlants(JSON.parse(readFileSync(new URL("./plants.json", import.meta.url), "utf8")));
 
 function memoryStorage(initial = null) {
   const values = new Map();

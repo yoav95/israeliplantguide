@@ -1,7 +1,24 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
-import { getPlants, plants } from "./plants.js";
+import { existsSync, readFileSync } from "node:fs";
+import { getPlants, plants, setPlants, loadCatalog } from "./plants.js";
+
+const catalog = JSON.parse(readFileSync(new URL("./plants.json", import.meta.url), "utf8"));
+setPlants(catalog);
+
+test("catalog loads through an ordinary JSON request and remains intact after failed loads", async () => {
+  try {
+    setPlants([]);
+    await loadCatalog(async () => Response.json(catalog));
+    assert.deepEqual(plants, catalog);
+    await assert.rejects(() => loadCatalog(async () => new Response("", { status: 404 })), /404/);
+    await assert.rejects(() => loadCatalog(async () => Response.json({ plants: catalog })), /Invalid plant collection/);
+    await assert.rejects(() => loadCatalog(async () => new Response("invalid JSON")), SyntaxError);
+    assert.deepEqual(plants, catalog);
+  } finally {
+    setPlants(catalog);
+  }
+});
 
 test("the supplied collection uses uploaded repository photos without invented watering", () => {
   assert.equal(plants.length, 55);

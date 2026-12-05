@@ -1,5 +1,3 @@
-import catalog from "./plants.json" with { type: "json" };
-
 export const filterGroups = [
   { title: { he: "1. בחרו סוג צמח", en: "1. Choose a plant type" }, input: "radio", keys: ["trees", "shrubs", "plants", "flowers", "climbers", "spreading"] },
   { title: { he: "2. בחרו תנאי אור", en: "2. Choose lighting" }, input: "checkbox", keys: ["sun", "partial", "shade", "shaded"] },
@@ -68,7 +66,14 @@ export const tags = {
   },
 };
 
-export let plants = catalog;
+export let plants = [];
+
+export async function loadCatalog(fetchImpl = fetch) {
+  const response = await fetchImpl(new URL("./plants.json", import.meta.url), { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Catalog load failed: ${response.status}`);
+  setPlants(await response.json());
+  return plants;
+}
 
 export function setPlants(next) {
   if (!Array.isArray(next) || !next.every((plant) => plant && typeof plant.id === "string")) {
