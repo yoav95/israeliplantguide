@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getPlants, plants } from "./plants.js";
-import { deletePlant, getPlantImageUrl, loadCustomPlants, loadPlantCollection, saveCustomPlant, updatePlant } from "./plant-storage.js";
+import { getPlants, plants, setPlants } from "./plants.js";
+import { deletePlant, exportPlantCollection, getPlantImageUrl, loadCustomPlants, loadPlantCollection, saveCustomPlant, updatePlant } from "./plant-storage.js";
 
 function memoryStorage(initial = null) {
   const values = new Map();
@@ -17,6 +17,40 @@ const plant = {
   description: { he: "עץ", en: "A tree" }, care: { he: "השקיה", en: "Water" },
   flowering: { he: "אביב", en: "Spring" }, tags: ["trees", "sun"], water: 2, image: "",
 };
+
+test("manual export includes additions, edits and deletions with repository image paths", () => {
+  const storage = memoryStorage();
+  saveCustomPlant({ ...plant, image: "/images/oak.jpg" }, storage);
+  updatePlant({ ...plants[0], name: { he: "Updated", en: "" } }, storage);
+  deletePlant(plants[1].id, storage);
+  const exported = JSON.parse(exportPlantCollection(storage));
+  assert.equal(exported.find((item) => item.id === plants[0].id).name.he, "Updated");
+  assert.equal(exported.some((item) => item.id === plants[1].id), false);
+  assert.equal(exported.find((item) => item.id === plant.id).image, "/images/oak.jpg");
+  assert.ok(exported.every((item) => !Object.hasOwn(item, "catalogTypeVersion")));
+  updatePlant({ ...plant, image: "https://example.com/oak.jpg" }, storage);
+  assert.throws(() => exportPlantCollection(storage), /repository-local/);
+  for (const image of ["/images/../secret.jpg", "/images/..", "/images/./oak.jpg", "/images//oak.jpg", "/images\\oak.jpg", "/images/oak.jpg?token=x"]) {
+    assert.throws(() => saveCustomPlant({ ...plant, image }, memoryStorage()), /Invalid/);
+  }
+});
+
+test("publishing a custom draft does not duplicate it and later edits and deletions persist", () => {
+  const original = plants;
+  const storage = memoryStorage();
+  saveCustomPlant(plant, storage);
+  try {
+    setPlants([...plants, plant]);
+    assert.equal(loadPlantCollection(storage).filter((item) => item.id === plant.id).length, 1);
+    updatePlant({ ...plant, name: { he: "Updated", en: "" } }, storage);
+    assert.equal(loadPlantCollection(storage).find((item) => item.id === plant.id).name.he, "Updated");
+    deletePlant(plant.id, storage);
+    assert.equal(JSON.parse(exportPlantCollection(storage)).some((item) => item.id === plant.id), false);
+    assert.throws(() => updatePlant(plant, storage), /not found/);
+  } finally {
+    setPlants(original);
+  }
+});
 
 test("saved cards persist and can be filtered and searched with the collection", () => {
   const storage = memoryStorage();

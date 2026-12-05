@@ -15,8 +15,12 @@ const files = new Map([
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
   ["/plants.js", ["plants.js", "text/javascript; charset=utf-8"]],
+  ["/plants.json", ["plants.json", "application/json; charset=utf-8"]],
   ["/create.js", ["create.js", "text/javascript; charset=utf-8"]],
   ["/plant-storage.js", ["plant-storage.js", "text/javascript; charset=utf-8"]],
+  ["/auth.js", ["auth.js", "text/javascript; charset=utf-8"]],
+  ["/auth-ui.js", ["auth-ui.js", "text/javascript; charset=utf-8"]],
+  ["/firebase-config.js", ["firebase-config.js", "text/javascript; charset=utf-8"]],
 ]);
 
 function imageExtension(data) {

@@ -1,5 +1,6 @@
 import { plants, tags, filterGroups, getPlants } from "./plants.js";
-import { deletePlant, getPlantImageUrl, loadPlantCollection } from "./plant-storage.js";
+import { deletePlant, exportPlantCollection, getPlantImageUrl, loadPlantCollection } from "./plant-storage.js";
+import { setupAuthControls } from "./auth-ui.js";
 
 const translations = {
     storageError: "לא ניתן לקרוא את הכרטיסים השמורים בדפדפן. בדקו את נתוני האתר או את הרשאות האחסון.",
@@ -27,9 +28,10 @@ const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 const language = "he";
 let collection = plants;
 let storageFailed = false;
+let authState = { canEdit: false };
 function refreshCollection() {
   try {
-    collection = loadPlantCollection();
+    collection = authState.canEdit ? loadPlantCollection() : plants;
     storageFailed = false;
   } catch (error) {
     console.error("Unable to load saved plants:", error);
@@ -76,6 +78,7 @@ function renderPlants() {
   const results = getPlants({ query: search.value, selected: selectedType ? [selectedType, ...selected] : [], language, collection });
   document.querySelector("#results-count").textContent = t(selected.size || search.value.trim() ? "filteredResults" : "results")(results.length);
   document.querySelector("#active-filters").innerHTML = [...selected].map((key) => `<button class="active-chip" type="button" data-remove="${key}" aria-label="${t("remove")}: ${tags[key][language]}">${tags[key][language]} <span aria-hidden="true">×</span></button>`).join("");
+  const canEdit = authState.canEdit;
   document.querySelector("#plant-grid").innerHTML = results.map((plant) => `
     <article class="plant-card">
       <button class="plant-image-button" type="button" data-plant="${escapeHtml(plant.id)}" aria-label="${t("details")}: ${escapeHtml(plant.name[language])}">
@@ -85,7 +88,7 @@ function renderPlants() {
       <div class="card-content">${plant.botanical ? `<p class="botanical" lang="la" dir="ltr">${escapeHtml(plant.botanical)}</p>` : ""}<h3><button type="button" data-plant="${escapeHtml(plant.id)}">${escapeHtml(plant.name[language])}</button></h3>
       ${plant.tags.length ? `<div class="plant-tags">${plant.tags.slice(0, 3).map((tag) => `<span>${icon(tags[tag].icon)}${tags[tag][language]}</span>`).join("")}</div>` : ""}
       ${plant.flowering[language] ? `<p class="flowering-period">${icon("flower")}<span><strong>${t("flowering")}</strong>${escapeHtml(plant.flowering[language])}</span></p>` : ""}
-      <div class="card-bottom">${plant.water !== null ? `<span class="water-label">${icon("water")}${t("waterLevels")[plant.water - 1]}</span>` : ""}<div class="card-actions"><a class="edit-button" href="${editUrl(plant)}" aria-label="עריכת ${escapeHtml(plant.name[language])}">עריכה</a><button class="delete-button" type="button" data-delete="${escapeHtml(plant.id)}" aria-label="מחיקת ${escapeHtml(plant.name[language])}">מחיקה</button><button type="button" class="details-button" data-plant="${escapeHtml(plant.id)}">${t("details")}<span class="direction-arrow" aria-hidden="true">←</span></button></div></div></div>
+      <div class="card-bottom">${plant.water !== null ? `<span class="water-label">${icon("water")}${t("waterLevels")[plant.water - 1]}</span>` : ""}<div class="card-actions">${canEdit ? `<a class="edit-button" href="${editUrl(plant)}" aria-label="עריכת ${escapeHtml(plant.name[language])}">עריכה</a><button class="delete-button" type="button" data-delete="${escapeHtml(plant.id)}" aria-label="מחיקת ${escapeHtml(plant.name[language])}">מחיקה</button>` : ""}<button type="button" class="details-button" data-plant="${escapeHtml(plant.id)}">${t("details")}<span class="direction-arrow" aria-hidden="true">←</span></button></div></div></div>
     </article>`).join("");
   document.querySelector("#empty-state").hidden = results.length !== 0;
   attachImageFallbacks();
@@ -103,15 +106,17 @@ function attachImageFallbacks() {
 }
 
 function renderDialog(plant) {
+  const canEdit = authState.canEdit;
   document.querySelector("#dialog-content").innerHTML = `
     <div class="dialog-image">${imageMarkup(plant, 900, 85)}</div>
-    <div class="dialog-copy">${plant.botanical ? `<p class="botanical" lang="la" dir="ltr">${escapeHtml(plant.botanical)}</p>` : ""}<h2 id="dialog-title">${escapeHtml(plant.name[language])}</h2>${plant.description[language] ? `<p>${escapeHtml(plant.description[language])}</p>` : ""}${plant.tags.length ? `<div class="plant-tags">${plant.tags.map((tag) => `<span>${icon(tags[tag].icon)}${tags[tag][language]}</span>`).join("")}</div>` : ""}${extraDetail("צורת צמיחה", plant.growthType)}${extraDetail("תנאי אור", plant.light)}${plant.flowering[language] ? `<p class="flowering-period">${icon("flower")}<span><strong>${t("flowering")}</strong>${escapeHtml(plant.flowering[language])}</span></p><small>${t("floweringNote")}</small>` : ""}${extraDetail("צבע פריחה", plant.flowerColor)}${plant.care[language] ? `<h3>${t("care")}</h3><p>${escapeHtml(plant.care[language])}</p>` : ""}${plant.water !== null ? `<p class="dialog-water">${icon("water")}${t("water")}: ${t("waterLevels")[plant.water - 1]}</p>` : ""}<div class="dialog-actions"><a class="edit-button dialog-edit" href="${editUrl(plant)}">עריכת הכרטיס</a><button type="button" class="delete-button" data-delete="${escapeHtml(plant.id)}">מחיקת הכרטיס</button></div><p id="delete-error" class="form-message error" role="alert" hidden></p><small>${t("catalogNote")}</small></div>`;
+    <div class="dialog-copy">${plant.botanical ? `<p class="botanical" lang="la" dir="ltr">${escapeHtml(plant.botanical)}</p>` : ""}<h2 id="dialog-title">${escapeHtml(plant.name[language])}</h2>${plant.description[language] ? `<p>${escapeHtml(plant.description[language])}</p>` : ""}${plant.tags.length ? `<div class="plant-tags">${plant.tags.map((tag) => `<span>${icon(tags[tag].icon)}${tags[tag][language]}</span>`).join("")}</div>` : ""}${extraDetail("צורת צמיחה", plant.growthType)}${extraDetail("תנאי אור", plant.light)}${plant.flowering[language] ? `<p class="flowering-period">${icon("flower")}<span><strong>${t("flowering")}</strong>${escapeHtml(plant.flowering[language])}</span></p><small>${t("floweringNote")}</small>` : ""}${extraDetail("צבע פריחה", plant.flowerColor)}${plant.care[language] ? `<h3>${t("care")}</h3><p>${escapeHtml(plant.care[language])}</p>` : ""}${plant.water !== null ? `<p class="dialog-water">${icon("water")}${t("water")}: ${t("waterLevels")[plant.water - 1]}</p>` : ""}${canEdit ? `<div class="dialog-actions"><a class="edit-button dialog-edit" href="${editUrl(plant)}">עריכת הכרטיס</a><button type="button" class="delete-button" data-delete="${escapeHtml(plant.id)}">מחיקת הכרטיס</button></div><p id="delete-error" class="form-message error" role="alert" hidden></p>` : ""}<small>${t("catalogNote")}</small></div>`;
   attachImageFallbacks();
 }
 
 function render() {
-  document.querySelector("#storage-error").hidden = !storageFailed;
-  document.querySelector("#storage-error").textContent = storageFailed ? t("storageError") : "";
+  const errorMessage = storageFailed ? t("storageError") : "";
+  document.querySelector("#storage-error").hidden = !errorMessage;
+  document.querySelector("#storage-error").textContent = errorMessage;
   renderFilters();
   renderPlants();
   if (activePlant) renderDialog(activePlant);
@@ -151,10 +156,12 @@ document.querySelector("#active-filters").addEventListener("click", (event) => {
 });
 document.querySelector("#clear-filters").addEventListener("click", reset);
 document.querySelector("#reset-search").addEventListener("click", () => { reset(); search.focus(); });
-function handleDelete(button) {
+async function handleDelete(button) {
+  if (!authState.canEdit) return;
   const plant = collection.find((item) => item.id === button.dataset.delete);
   if (!plant) return;
-  if (!window.confirm(`למחוק את ${plant.name[language]} מהמדריך בדפדפן הזה? קובצי תמונה שהועלו יישארו בתיקיית התמונות.`)) return;
+  const confirmation = `למחוק את ${plant.name[language]} מהטיוטה בדפדפן הזה? לפרסום המחיקה יש לייצא את האוסף ולעדכן את המאגר. קובצי תמונה יישארו בתיקיית התמונות.`;
+  if (!window.confirm(confirmation)) return;
   try {
     deletePlant(plant.id);
     activePlant = null;
@@ -197,5 +204,31 @@ window.addEventListener("pageshow", (event) => {
   if (!event.persisted) return;
   refreshCollection();
   render();
+});
+
+setupAuthControls("auth-button", "auth-status", (state) => {
+  authState = state;
+  document.querySelector("#create-link").hidden = !state.canEdit;
+  document.querySelector("#export-button").hidden = !state.canEdit;
+  document.querySelector("#publish-note").hidden = !state.canEdit;
+  refreshCollection();
+  render();
+});
+
+document.querySelector("#export-button").addEventListener("click", () => {
+  if (!authState.canEdit) return;
+  try {
+    const url = URL.createObjectURL(new Blob([exportPlantCollection()], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "plants.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (error) {
+    console.error("Unable to export plant collection:", error);
+    const message = document.querySelector("#storage-error");
+    message.textContent = "לא ניתן לייצא את האוסף. בדקו את נתוני הדפדפן וודאו שכל התמונות נמצאות בתיקיית images במאגר.";
+    message.hidden = false;
+  }
 });
 render();

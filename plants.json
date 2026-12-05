@@ -1,0 +1,1734 @@
+[
+  {
+    "id": "catalog-אסטילבה",
+    "name": {
+      "he": "אסטילבה",
+      "en": "Astilbe"
+    },
+    "botanical": "Astilbe spp.",
+    "description": {
+      "he": "צמח עשבוני רב שנתי בעל תפרחות גבוהות ומרשימות. מתאים לערוגות מוצלות.",
+      "en": ""
+    },
+    "light": "צל מלא עד חצי צל",
+    "flowering": {
+      "he": "אביב עד קיץ, בהתאם לזן ולאקלים",
+      "en": ""
+    },
+    "flowerColor": "ורוד, לבן, אדום וסגול",
+    "growthType": "עשבוני רב שנתי",
+    "care": {
+      "he": "זקוק לקרקע עשירה ולחה באופן קבוע. רגיש ליובש ולחום הישראלי.",
+      "en": ""
+    },
+    "tags": [
+      "plants",
+      "flowers",
+      "shaded",
+      "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-כומתן יפני",
+    "name": {
+      "he": "כומתן יפני",
+      "en": "Japanese Leopard Plant"
+    },
+    "botanical": "Farfugium japonicum",
+    "description": {
+      "he": "צמח בעל עלים גדולים, עגולים ודקורטיביים. יוצר גוש רחב ומרשים.",
+      "en": ""
+    },
+    "light": "צל מלא",
+    "flowering": {
+      "he": "סתיו",
+      "en": ""
+    },
+    "flowerColor": "צהוב",
+    "growthType": "עשבוני רב שנתי, מתפשט לגוש",
+    "care": {
+      "he": "פרחים דמויי סביון על גבעולים גבוהים. מתאים במיוחד לאזורים מוצלים.",
+      "en": ""
+    },
+    "tags": [
+      "plants",
+      "flowers",
+      "shaded"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-מורדניה",
+    "name": {
+      "he": "מורדניה",
+      "en": ""
+    },
+    "botanical": "",
+    "description": {
+      "he": "שם הצמח כפי שנמסר ברשימה. נדרש אימות של השם כדי להוסיף תיאור בוטני מדויק.",
+      "en": ""
+    },
+    "light": "צל",
+    "flowering": {
+      "he": "",
+      "en": ""
+    },
+    "flowerColor": "",
+    "growthType": "",
+    "care": {
+      "he": "מומלץ לאמת את שם הצמח.",
+      "en": ""
+    },
+    "tags": [
+      "plants",
+      "shaded"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-פלקטרנטוס רוי גולד",
+    "name": {
+      "he": "פלקטרנטוס רוי גולד",
+      "en": "Plectranthus Roy Gold"
+    },
+    "botanical": "Plectranthus spp. 'Roy Gold'",
+    "description": {
+      "he": "צמח בעל עלווה בהירה בגווני זהוב וירוק. משמש ליצירת ניגודיות ושבירת גושי צבע בגינה.",
+      "en": ""
+    },
+    "light": "צל מואר עד חצי צל",
+    "flowering": {
+      "he": "לא משמעותית לצורכי נוי",
+      "en": ""
+    },
+    "flowerColor": "לא משמעותית",
+    "growthType": "עשבוני, משתרע",
+    "care": {
+      "he": "מתאים ליצירת כתמי צבע בהירים בין צמחים בעלי עלווה כהה.",
+      "en": ""
+    },
+    "tags": [
+      "plants",
+      "shade",
+      "partial",
+      "spreading"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-פיטוספורום יפני",
+    "name": {
+      "he": "פיטוספורום יפני",
+      "en": "Japanese Pittosporum"
+    },
+    "botanical": "Pittosporum tobira",
+    "description": {
+      "he": "שיח ירוק עד בעל עלים מבריקים ומראה מסודר. מתאים גם לשתילה במכלים.",
+      "en": ""
+    },
+    "light": "חצי צל עד שמש מלאה",
+    "flowering": {
+      "he": "אביב",
+      "en": ""
+    },
+    "flowerColor": "לבן עד קרם",
+    "growthType": "שיח",
+    "care": {
+      "he": "עמיד יחסית ומתאים גם לתנאי שמש.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "partial",
+      "sun"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-וינקה מג'ור",
+    "name": {
+      "he": "וינקה מג'ור",
+      "en": "Greater Periwinkle"
+    },
+    "botanical": "Vinca major",
+    "description": {
+      "he": "צמח כיסוי משתרע בעל גבעולים נשפכים. מתאים לכיסוי קרקע ולאדניות מוצלות.",
+      "en": ""
+    },
+    "light": "צל עד חצי צל",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": ""
+    },
+    "flowerColor": "סגול-כחלחל",
+    "growthType": "משתרע ונשפך",
+    "care": {
+      "he": "חשוב להבדיל מווינקה רגילה. מתאים במיוחד לאדניות שבהן רוצים צמח נשפך.",
+      "en": ""
+    },
+    "tags": [
+      "plants",
+      "flowers",
+      "shaded",
+      "partial",
+      "spreading"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-דיאנלה",
+    "name": {
+      "he": "דיאנלה",
+      "en": "Flax Lily"
+    },
+    "botanical": "Dianella spp.",
+    "description": {
+      "he": "צמח בעל עלים ארוכים וצרים היוצרים מראה דמוי עשב נוי. מתאים למסלעות, ערוגות ומכלים.",
+      "en": ""
+    },
+    "light": "חצי צל עד שמש חלקית, בהתאם למין",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": ""
+    },
+    "flowerColor": "כחול, סגול או לבן, בהתאם למין",
+    "growthType": "עשבוני רב שנתי, יוצר גושים",
+    "care": {
+      "he": "עשוי להפיק פירות דקורטיביים בגווני כחול.",
+      "en": ""
+    },
+    "tags": [
+      "plants",
+      "flowers",
+      "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-קמליה",
+    "name": {
+      "he": "קמליה",
+      "en": "Camellia"
+    },
+    "botanical": "Camellia japonica",
+    "description": {
+      "he": "שיח ירוק עד בעל פרחים גדולים ומרשימים. מכונה לעיתים ורד הצל.",
+      "en": ""
+    },
+    "light": "צל מואר עד חצי צל",
+    "flowering": {
+      "he": "חורף עד אביב",
+      "en": ""
+    },
+    "flowerColor": "לבן, ורוד, אדום וגוונים משולבים",
+    "growthType": "שיח",
+    "care": {
+      "he": "אוהבת קרקע חומצית, עשירה ומנוקזת. רגישה למים ולקרקע גירנית.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "shade",
+      "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-בן עוזרר הודי",
+    "name": {
+      "he": "בן עוזרר הודי",
+      "en": "Indian Hawthorn"
+    },
+    "botanical": "Rhaphiolepis indica",
+    "description": {
+      "he": "שיח ירוק עד בעל עלים מבריקים ופריחה צפופה. מתאים כצמח רקע, לגדר נמוכה ולמכלים.",
+      "en": ""
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "אביב מוקדם",
+      "en": ""
+    },
+    "flowerColor": "לבן או ורוד",
+    "growthType": "שיח קומפקטי",
+    "care": {
+      "he": "עמיד יחסית וחסכוני במים לאחר התבססות.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun",
+      "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-בן עוזרר סנו מיידן",
+    "name": {
+      "he": "בן עוזרר סנו מיידן",
+      "en": "Snow Maiden Indian Hawthorn"
+    },
+    "botanical": "Rhaphiolepis indica 'Snow Maiden'",
+    "description": {
+      "he": "זן של בן עוזרר הודי בעל פריחה לבנה ומראה קומפקטי.",
+      "en": ""
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "אביב מוקדם",
+      "en": ""
+    },
+    "flowerColor": "לבן",
+    "growthType": "שיח קומפקטי",
+    "care": {
+      "he": "מתאים לערוגות ולמכלים.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun",
+      "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-דורנטה תאילנדית",
+    "name": {
+      "he": "דורנטה תאילנדית",
+      "en": "Golden Dewdrop"
+    },
+    "botanical": "Duranta erecta",
+    "description": {
+      "he": "שיח בעל עלווה דקורטיבית ופריחה עדינה. קיימים זנים בעלי עלים מגוונים או בהירים.",
+      "en": ""
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "אביב עד סתיו",
+      "en": ""
+    },
+    "flowerColor": "סגול, כחול או לבן",
+    "growthType": "שיח",
+    "care": {
+      "he": "עשויה להפיק פירות כתומים. הפירות רעילים ואין לאכול אותם.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun",
+      "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-אגפנתוס",
+    "name": {
+      "he": "אגפנתוס",
+      "en": "African Lily"
+    },
+    "botanical": "Agapanthus spp.",
+    "description": {
+      "he": "צמח בעל עלים ארוכים וגבעולי פריחה גבוהים הנושאים כדורי פרחים.",
+      "en": ""
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": ""
+    },
+    "flowerColor": "כחול, סגול או לבן",
+    "growthType": "עשבוני רב שנתי, יוצר גושים",
+    "care": {
+      "he": "מתאים מאוד למכלים ולערוגות.",
+      "en": ""
+    },
+    "tags": [
+      "plants",
+      "flowers",
+      "sun",
+      "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-ברונפלסיה",
+    "name": {
+      "he": "ברונפלסיה",
+      "en": "Yesterday Today and Tomorrow"
+    },
+    "botanical": "Brunfelsia spp.",
+    "description": {
+      "he": "שיח בעל פרחים ריחניים המשנים את צבעם עם הזמן.",
+      "en": ""
+    },
+    "light": "חצי צל עד שמש חלקית",
+    "flowering": {
+      "he": "אביב עד קיץ, ולעיתים בגלים נוספים",
+      "en": ""
+    },
+    "flowerColor": "סגול, לילך ולבן",
+    "growthType": "שיח",
+    "care": {
+      "he": "הפרחים משנים את צבעם מסגול ללבן. כל חלקי הצמח רעילים.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "partial",
+      "fragrant"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-מרווה קטנה",
+    "name": {
+      "he": "מרווה קטנה",
+      "en": "Small-leaved Sage"
+    },
+    "botanical": "Salvia microphylla",
+    "description": {
+      "he": "בן שיח בעל עלים קטנים ופריחה צבעונית. מתאים לגינות טבעיות ולערוגות.",
+      "en": ""
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "אביב עד סתיו, לעיתים בגלים",
+      "en": ""
+    },
+    "flowerColor": "אדום, ורוד או סגול",
+    "growthType": "בן שיח",
+    "care": {
+      "he": "גיזום לאחר גלי הפריחה עשוי לעודד צימוח ופריחה מחודשת.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun",
+      "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-מרווה צחורה",
+    "name": {
+      "he": "מרווה צחורה",
+      "en": "White Sage"
+    },
+    "botanical": "Salvia apiana",
+    "description": {
+      "he": "צמח בעל עלווה בהירה ואפורה-לבנה ומראה ארומטי.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": ""
+    },
+    "flowerColor": "לבן עד לבנדר בהיר",
+    "growthType": "בן שיח",
+    "care": {
+      "he": "זקוקה לקרקע מנוקזת מאוד ואינה אוהבת עודפי מים.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-צסטרום לילי",
+    "name": {
+      "he": "צסטרום לילי",
+      "en": "Night-blooming Jasmine"
+    },
+    "botanical": "Cestrum nocturnum",
+    "description": {
+      "he": "שיח בעל פרחים קטנים וריח עוצמתי במיוחד, בעיקר בשעות הערב והלילה.",
+      "en": ""
+    },
+    "light": "שמש חלקית עד מלאה",
+    "flowering": {
+      "he": "אביב עד סתיו, לעיתים לאורך השנה באזורים חמים",
+      "en": ""
+    },
+    "flowerColor": "לבן-ירקרק",
+    "growthType": "שיח",
+    "care": {
+      "he": "נבחר בעיקר בזכות הריח החזק. הצמח רעיל.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "partial",
+      "sun",
+      "fragrant"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-אדמום גדול גביע",
+    "name": {
+      "he": "אדמום גדול גביע",
+      "en": "Abutilon"
+    },
+    "botanical": "",
+    "description": {
+      "he": "צמח בעל פרחים גדולים ודקורטיביים. מתאים להוספת צבע לגינה בעונה הקרירה.",
+      "en": ""
+    },
+    "light": "שמש חלקית עד מלאה",
+    "flowering": {
+      "he": "חורף עד אביב, בהתאם למין",
+      "en": ""
+    },
+    "flowerColor": "משתנה בהתאם לזן",
+    "growthType": "שיח",
+    "care": {
+      "he": "מומלץ לאמת את המין המדויק לפני הוספת שם בוטני.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "partial",
+      "sun"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-אדננטוס",
+    "name": {
+      "he": "אדננטוס",
+      "en": "Woollybush"
+    },
+    "botanical": "Adenanthos spp.",
+    "description": {
+      "he": "שיח אוסטרלי בעל עלווה עדינה ומרקם מיוחד. מתאים כצמח בעל עניין מבני.",
+      "en": ""
+    },
+    "light": "שמש מלאה עד חצי צל, בהתאם למין",
+    "flowering": {
+      "he": "חורף עד אביב, בהתאם למין",
+      "en": ""
+    },
+    "flowerColor": "אדום או ורוד, בהתאם למין",
+    "growthType": "שיח",
+    "care": {
+      "he": "חשוב להקפיד על ניקוז מצוין.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun",
+      "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-גאורה קיפחת",
+    "name": {
+      "he": "גאורה קיפחת",
+      "en": "Whirling Butterflies"
+    },
+    "botanical": "Gaura lindheimeri",
+    "description": {
+      "he": "צמח בעל פריחה עדינה הנעה ברוח ומראה אוורירי. מתאים לערוגות שמש.",
+      "en": ""
+    },
+    "light": "שמש מלאה, רצוי לפחות 6 שעות ביום",
+    "flowering": {
+      "he": "אביב עד סתיו",
+      "en": ""
+    },
+    "flowerColor": "לבן או ורוד",
+    "growthType": "עשבוני רב שנתי",
+    "care": {
+      "he": "מתאים לגינות טבעיות ולשתילה בקבוצות.",
+      "en": ""
+    },
+    "tags": [
+      "plants",
+      "flowers",
+      "sun"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-סטרפטוסולן ג'מיסון",
+    "name": {
+      "he": "סטרפטוסולן ג'מיסון",
+      "en": "Marmalade Bush"
+    },
+    "botanical": "Streptosolen jamesonii",
+    "description": {
+      "he": "שיח בעל נפח בינוני ופריחה מרובת פרחים בצורת משפך.",
+      "en": ""
+    },
+    "light": "שמש מלאה עד חצי צל באזורים חמים",
+    "flowering": {
+      "he": "חורף עד אביב, בהתאם לתנאים",
+      "en": ""
+    },
+    "flowerColor": "כתום, צהוב ואדום",
+    "growthType": "שיח",
+    "care": {
+      "he": "מתאים ליצירת גובה ונפח בינוני בגינה.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun",
+      "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-לנטנה ג'ם קומפקט",
+    "name": {
+      "he": "לנטנה ג'ם קומפקט",
+      "en": "Lantana Gem Compact"
+    },
+    "botanical": "Lantana camara",
+    "description": {
+      "he": "שיח נמוך וצפוף בעל פריחה שופעת ומתמשכת. מתאים לערוגות ולשולי שבילים.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד סתיו",
+      "en": ""
+    },
+    "flowerColor": "משתנה לפי הזן",
+    "growthType": "שיח קומפקטי",
+    "care": {
+      "he": "עמידה לחום וליובש לאחר התבססות. פירותיה רעילים.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-ציפורן הסלעים",
+    "name": {
+      "he": "ציפורן הסלעים",
+      "en": "Rock Pink"
+    },
+    "botanical": "Dianthus spp.",
+    "description": {
+      "he": "צמח בעל פרחים צבעוניים ועלווה צרה. מתאים למסלעות, לערוגות ולשולי אדניות.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד קיץ, לעיתים בגלים",
+      "en": ""
+    },
+    "flowerColor": "ורוד, אדום ולבן",
+    "growthType": "עשבוני רב שנתי או בן שיח נמוך",
+    "care": {
+      "he": "מעדיף קרקע מנוקזת.",
+      "en": ""
+    },
+    "tags": [
+      "plants",
+      "flowers",
+      "sun"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-געדה שיחנית",
+    "name": {
+      "he": "געדה שיחנית",
+      "en": "Bush Germander"
+    },
+    "botanical": "Teucrium fruticans",
+    "description": {
+      "he": "שיח ים תיכוני בעל עלווה אפורה-כסופה ופרחים עדינים.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "חורף עד אביב ולעיתים בגלים נוספים",
+      "en": ""
+    },
+    "flowerColor": "כחול עד סגול בהיר",
+    "growthType": "שיח",
+    "care": {
+      "he": "עמיד יחסית ליובש ומתאים לגינון חסכוני במים.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun",
+      "drought"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-חרצית שיחית",
+    "name": {
+      "he": "חרצית שיחית",
+      "en": "Shrub Chrysanthemum"
+    },
+    "botanical": "Argyranthemum frutescens",
+    "description": {
+      "he": "שיח פורח היוצר כדור פריחה צפוף ומרשים.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב, בעיקר פברואר עד מאי",
+      "en": ""
+    },
+    "flowerColor": "לבן, ורוד או צהוב",
+    "growthType": "בן שיח מעוגל",
+    "care": {
+      "he": "מומלץ לשתול בסתיו, בעיקר בנובמבר-דצמבר, כדי לאפשר התבססות לפני פריחת האביב.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-תפוז סיני",
+    "name": {
+      "he": "תפוז סיני",
+      "en": "Kumquat"
+    },
+    "botanical": "Citrus japonica",
+    "description": {
+      "he": "עץ פרי קטן בעל פירות כתומים שאפשר לאכול עם הקליפה.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": ""
+    },
+    "flowerColor": "לבן",
+    "growthType": "עץ קטן",
+    "care": {
+      "he": "מתאים מאוד לגידול במכלים. הפרי מבשיל בדרך כלל בחורף.",
+      "en": ""
+    },
+    "tags": [
+      "trees",
+      "sun",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-לימון סיני",
+    "name": {
+      "he": "לימון סיני",
+      "en": "Chinese Lemon"
+    },
+    "botanical": "",
+    "description": {
+      "he": "עץ הדר קטן המתאים לגידול במכלים.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד קיץ, ולעיתים בגלים נוספים",
+      "en": ""
+    },
+    "flowerColor": "לבן",
+    "growthType": "עץ קטן",
+    "care": {
+      "he": "נדרש אימות של הזן המדויק.",
+      "en": ""
+    },
+    "tags": [
+      "trees",
+      "sun",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-פינגר ליים",
+    "name": {
+      "he": "פינגר ליים",
+      "en": "Finger Lime"
+    },
+    "botanical": "Citrus australasica",
+    "description": {
+      "he": "עץ הדר בעל פירות מאורכים המכילים שלפוחיות מיץ קטנות דמויות קוויאר.",
+      "en": ""
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": ""
+    },
+    "flowerColor": "לבן",
+    "growthType": "שיח או עץ קטן",
+    "care": {
+      "he": "מתאים לגידול במכל גדול. חשוב להקפיד על השקיה וניקוז.",
+      "en": ""
+    },
+    "tags": [
+      "trees",
+      "shrubs",
+      "sun",
+      "partial",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-לימון ננסי",
+    "name": {
+      "he": "לימון ננסי",
+      "en": "Dwarf Lemon"
+    },
+    "botanical": "Citrus limon",
+    "description": {
+      "he": "עץ לימון קטן המתאים לגידול במרפסות ובמכלים.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד סתיו, בגלים",
+      "en": ""
+    },
+    "flowerColor": "לבן",
+    "growthType": "עץ קטן",
+    "care": {
+      "he": "זקוק לשמש, השקיה סדירה ודישון מתאים להדרים.",
+      "en": ""
+    },
+    "tags": [
+      "trees",
+      "sun",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-גויאבה תותית",
+    "name": {
+      "he": "גויאבה תותית",
+      "en": "Strawberry Guava"
+    },
+    "botanical": "Psidium cattleianum",
+    "description": {
+      "he": "עץ פרי קטן בעל פירות אדומים או צהובים בעלי טעם המזכיר תות.",
+      "en": ""
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": ""
+    },
+    "flowerColor": "לבן",
+    "growthType": "עץ קטן או שיח גדול",
+    "care": {
+      "he": "מתאימה למכלים גדולים.",
+      "en": ""
+    },
+    "tags": [
+      "trees",
+      "shrubs",
+      "sun",
+      "partial",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-גויאבה ננסית",
+    "name": {
+      "he": "גויאבה ננסית",
+      "en": "Dwarf Guava"
+    },
+    "botanical": "Psidium guajava",
+    "description": {
+      "he": "גויאבה בעלת צימוח קטן יחסית המתאימה לגידול במכלים.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד סתיו, בהתאם לתנאים",
+      "en": ""
+    },
+    "flowerColor": "לבן",
+    "growthType": "עץ קטן",
+    "care": {
+      "he": "חשוב לבדוק את הזן הננסי המדויק.",
+      "en": ""
+    },
+    "tags": [
+      "trees",
+      "sun",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-פיטנגו",
+    "name": {
+      "he": "פיטנגו",
+      "en": "Surinam Cherry"
+    },
+    "botanical": "Eugenia uniflora",
+    "description": {
+      "he": "שיח או עץ קטן בעל עלווה צפופה ופירות צבעוניים.",
+      "en": ""
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": ""
+    },
+    "flowerColor": "לבן",
+    "growthType": "שיח גדול או עץ קטן",
+    "care": {
+      "he": "מתאים לגידול במכלים. פירותיו אכילים.",
+      "en": ""
+    },
+    "tags": [
+      "trees",
+      "shrubs",
+      "sun",
+      "partial",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-פיג'ויה",
+    "name": {
+      "he": "פיג'ויה",
+      "en": "Pineapple Guava"
+    },
+    "botanical": "Acca sellowiana",
+    "description": {
+      "he": "שיח או עץ קטן בעל עלים ירוקים עם גוון כסוף בצדם התחתון ופרחים מיוחדים.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד תחילת קיץ",
+      "en": ""
+    },
+    "flowerColor": "לבן עם אבקנים אדומים",
+    "growthType": "שיח או עץ קטן",
+    "care": {
+      "he": "פירות אכילים. בגידול במכל מומלץ לבחור מכל גדול.",
+      "en": ""
+    },
+    "tags": [
+      "trees",
+      "shrubs",
+      "sun",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-פלומריה ריחנית",
+    "name": {
+      "he": "פלומריה ריחנית",
+      "en": "Frangipani"
+    },
+    "botanical": "Plumeria rubra",
+    "description": {
+      "he": "עץ קטן בעל ענפים בשרניים ופרחים ריחניים ומרשימים.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "קיץ עד סתיו",
+      "en": ""
+    },
+    "flowerColor": "לבן, ורוד, צהוב ואדום, בהתאם לזן",
+    "growthType": "עץ קטן",
+    "care": {
+      "he": "צמח נשיר בחורף. זקוק לחום ולניקוז טוב.",
+      "en": ""
+    },
+    "tags": [
+      "trees",
+      "sun",
+      "balcony",
+      "fragrant"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-דודוניאה",
+    "name": {
+      "he": "דודוניאה",
+      "en": "Hopbush"
+    },
+    "botanical": "Dodonaea viscosa",
+    "description": {
+      "he": "שיח ירוק עד בעל עלווה צפופה ופירות מכונפים דקורטיביים.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב",
+      "en": ""
+    },
+    "flowerColor": "ירקרק ולא בולט",
+    "growthType": "שיח",
+    "care": {
+      "he": "עמידה יחסית ליובש ולרוחות.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "sun",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-ננדינה תרבותית",
+    "name": {
+      "he": "ננדינה תרבותית",
+      "en": "Heavenly Bamboo"
+    },
+    "botanical": "Nandina domestica",
+    "description": {
+      "he": "שיח בעל עלווה עדינה שמשנה צבעים לאורך השנה, לעיתים בגווני אדום וברונזה.",
+      "en": ""
+    },
+    "light": "שמש חלקית עד חצי צל",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": ""
+    },
+    "flowerColor": "לבן",
+    "growthType": "שיח",
+    "care": {
+      "he": "מייצר פירות אדומים דקורטיביים.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "partial",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-בראיניה לבנה מושלגת",
+    "name": {
+      "he": "בראיניה לבנה מושלגת",
+      "en": "Snowbush"
+    },
+    "botanical": "Breynia disticha",
+    "description": {
+      "he": "שיח בעל עלים קטנים ומגוונים בגווני ירוק, לבן ולעיתים ורוד.",
+      "en": ""
+    },
+    "light": "שמש חלקית עד חצי צל",
+    "flowering": {
+      "he": "הפריחה אינה משמעותית",
+      "en": ""
+    },
+    "flowerColor": "לא בולט",
+    "growthType": "שיח",
+    "care": {
+      "he": "נבחר בעיקר בזכות העלווה הצבעונית. רגיש לקור.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "partial",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-ברזילי הדור מגוון",
+    "name": {
+      "he": "ברזילי הדור מגוון",
+      "en": "New Zealand Christmas Tree"
+    },
+    "botanical": "Metrosideros excelsa",
+    "description": {
+      "he": "שיח או עץ בעל עלים עבים וגוון כסוף-ירוק. ידוע בפריחה בולטת.",
+      "en": ""
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "סוף החורף עד האביב, בהתאם לאקלים",
+      "en": ""
+    },
+    "flowerColor": "אדום",
+    "growthType": "שיח גדול או עץ",
+    "care": {
+      "he": "מתאים למרפסת גדולה. חשוב לבדוק את הזן המגוון ואת ממדיו הסופיים.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "trees",
+      "flowers",
+      "sun",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-ליקופילום",
+    "name": {
+      "he": "ליקופילום",
+      "en": "Texas Ranger"
+    },
+    "botanical": "Leucophyllum frutescens",
+    "description": {
+      "he": "שיח בעל עלווה אפורה-כסופה ופריחה מרשימה לאחר שינויי לחות או גשם.",
+      "en": ""
+    },
+    "light": "שמש מלאה וחזקה",
+    "flowering": {
+      "he": "קיץ עד סתיו, ולעיתים בגלים נוספים",
+      "en": ""
+    },
+    "flowerColor": "סגול או ורוד",
+    "growthType": "שיח",
+    "care": {
+      "he": "עמיד מאוד ליובש ודורש קרקע מנוקזת.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun",
+      "balcony",
+      "drought"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-דיאטס",
+    "name": {
+      "he": "דיאטס",
+      "en": "African Iris"
+    },
+    "botanical": "Dietes spp.",
+    "description": {
+      "he": "צמח בעל עלים ארוכים וגבעולי פריחה עם פרחים המזכירים אירוסים.",
+      "en": ""
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "אביב עד סתיו, בהתאם למין",
+      "en": ""
+    },
+    "flowerColor": "לבן או צהוב עם סימונים כהים",
+    "growthType": "עשבוני רב שנתי, יוצר גושים",
+    "care": {
+      "he": "מתאים למכלים ולערוגות.",
+      "en": ""
+    },
+    "tags": [
+      "plants",
+      "flowers",
+      "sun",
+      "partial",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-מורן מבריק",
+    "name": {
+      "he": "מורן מבריק",
+      "en": "Shiny Viburnum"
+    },
+    "botanical": "Viburnum odoratissimum",
+    "description": {
+      "he": "שיח ירוק עד בעל עלים גדולים ומבריקים ופריחה לבנה.",
+      "en": ""
+    },
+    "light": "שמש חלקית עד מלאה",
+    "flowering": {
+      "he": "אביב",
+      "en": ""
+    },
+    "flowerColor": "לבן",
+    "growthType": "שיח גדול",
+    "care": {
+      "he": "מתאים כצמח רקע או כצמח מוקד במכל גדול.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "partial",
+      "sun",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-טברנמונטנה",
+    "name": {
+      "he": "טברנמונטנה",
+      "en": "Crape Jasmine"
+    },
+    "botanical": "Tabernaemontana divaricata",
+    "description": {
+      "he": "שיח ירוק עד בעל עלים מבריקים ופרחים לבנים בעלי מראה אלגנטי.",
+      "en": ""
+    },
+    "light": "שמש חלקית עד חצי צל",
+    "flowering": {
+      "he": "אביב עד סתיו, לעיתים לאורך השנה",
+      "en": ""
+    },
+    "flowerColor": "לבן",
+    "growthType": "שיח",
+    "care": {
+      "he": "הפרחים ריחניים. מתאים למקומות מוגנים ורגישים לקור.",
+      "en": ""
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "partial",
+      "balcony",
+      "fragrant"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-נמסיה",
+    "name": {
+      "he": "נמסיה",
+      "en": "Nemesia"
+    },
+    "botanical": "Nemesia spp.",
+    "description": {
+      "he": "צמח פורח בעל פרחים צבעוניים ושפע פריחה. מתאים לערוגות ולאדניות חורף.",
+      "en": ""
+    },
+    "light": "שמש חלקית, עם מספר שעות שמש ישירה ביום",
+    "flowering": {
+      "he": "חורף עד אביב ותחילת קיץ",
+      "en": ""
+    },
+    "flowerColor": "מגוון רחב של צבעים",
+    "growthType": "עשבוני נמוך",
+    "care": {
+      "he": "מומלץ לשתול בסתיו. לרוב מתקשה לשרוד את הקיץ הישראלי, אף שיש זנים רב שנתיים.",
+      "en": ""
+    },
+    "tags": [
+      "plants",
+      "flowers",
+      "partial"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-לגרסטרמיה הודית",
+    "name": {
+      "he": "לגרסטרמיה הודית",
+      "en": "Crape Myrtle"
+    },
+    "botanical": "Lagerstroemia indica",
+    "description": {
+      "he": "עץ קטן או שיח גדול, נשיר, בעל גזע פיסולי וקליפה חלקה ודקורטיבית. מתכסה באשכולות פריחה גדולים ובולטים בקיץ.",
+      "en": "A small deciduous tree or large shrub with a sculptural trunk and attractive smooth bark. Produces large, showy flower clusters in summer."
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "קיץ עד תחילת הסתיו",
+      "en": "Summer to early autumn"
+    },
+    "flowerColor": "ורוד, סגול, אדום ולבן",
+    "growthType": "עץ קטן או שיח גדול, נשיר",
+    "care": {
+      "he": "מתאים לאקלים הישראלי וזקוק לשמש מלאה כדי לפרוח היטב. יש לשתול בקרקע מנוקזת ולהשקות באופן סדיר, במיוחד בתקופת הצמיחה והפריחה. גיזום נכון בסוף החורף יכול לעודד צמיחה ופריחה.",
+      "en": "Well suited to the Israeli climate and needs full sun for abundant flowering. Plant in well-drained soil and water regularly, especially during active growth and flowering. Appropriate late-winter pruning can encourage new growth and flowering."
+    },
+    "tags": [
+      "trees",
+      "flowers",
+      "sun",
+      "garden"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-שיח אברהם מצוי",
+    "name": {
+      "he": "שיח אברהם מצוי",
+      "en": "Chaste Tree"
+    },
+    "botanical": "Vitex agnus-castus",
+    "description": {
+      "he": "שיח גדול או עץ קטן נשיר, בעל עלים מאוצבעים וריחניים ואשכולות פריחה סגולים ועדינים. מושך דבורים ומאביקים ומתאים במיוחד לגינות ים תיכוניות.",
+      "en": "A large deciduous shrub or small tree with aromatic, hand-shaped leaves and delicate clusters of purple flowers. Attracts bees and other pollinators and suits Mediterranean gardens."
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": "Spring to summer"
+    },
+    "flowerColor": "סגול, ורוד ולבן",
+    "growthType": "שיח גדול או עץ קטן, נשיר",
+    "care": {
+      "he": "צמח חסון וחסכוני במים לאחר התבססות. מתאים למגוון קרקעות ולתנאי האקלים בארץ. מומלץ לשתול בשמש מלאה ולגזום בסוף החורף לפי הצורך לעיצוב הצמח ולעידוד צימוח חדש.",
+      "en": "A tough, drought-tolerant plant once established. Adaptable to various soil types and Israeli growing conditions. Plant in full sun and prune in late winter as needed to shape the plant and encourage new growth."
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun",
+      "garden",
+      "drought",
+      "fragrant"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-ליריופה",
+    "name": {
+      "he": "ליריופה",
+      "en": "Lilyturf"
+    },
+    "botanical": "Liriope muscari",
+    "description": {
+      "he": "צמח עשבוני רב שנתי ירוק-עד, בעל עלים צרים וארוכים המזכירים דשא. יוצר גושים צפופים ומוציא עמודי פריחה עם פרחים קטנים בגווני סגול.",
+      "en": "An evergreen perennial with long, narrow, grass-like leaves. Forms dense clumps and produces upright flower spikes with small purple blossoms."
+    },
+    "light": "חצי צל עד צל מלא",
+    "flowering": {
+      "he": "קיץ עד סתיו",
+      "en": "Summer to autumn"
+    },
+    "flowerColor": "סגול ולבנדר",
+    "growthType": "עשבוני רב שנתי, יוצר גושים",
+    "care": {
+      "he": "צמח עמיד ונוח לגידול, מתאים במיוחד לערוגות מוצלות, לשולי שבילים ולכיסוי קרקע. מעדיף קרקע מנוקזת והשקיה סדירה בתקופת ההתבססות. לאחר התבססות מסוגל להתמודד גם עם תקופות יובש. גיזום העלים הישנים בסוף החורף מעודד התחדשות.",
+      "en": "A hardy, low-maintenance plant, especially suitable for shaded beds, pathway borders and ground cover. Prefers well-drained soil and regular watering while establishing. Becomes drought tolerant once established. Cutting back old foliage in late winter encourages fresh growth."
+    },
+    "tags": [
+      "plants",
+      "flowers",
+      "shaded",
+      "shade",
+      "partial",
+      "garden",
+      "drought"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-ההרדוף הנחלים",
+    "name": {
+      "he": "הרדוף הנחלים",
+      "en": "Oleander"
+    },
+    "botanical": "Nerium oleander",
+    "description": {
+      "he": "שיח ירוק-עד וחסון בעל עלים צרים וארוכים ופריחה שופעת ובולטת. מתאים לגינות, לגדרות חיות ולשתילה באזורים חמים וחשופים.",
+      "en": "A hardy evergreen shrub with long, narrow leaves and abundant, showy flowers. Suitable for gardens, hedges and warm, exposed locations."
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד סתיו, בעיקר בקיץ",
+      "en": "Spring to autumn, mainly in summer"
+    },
+    "flowerColor": "ורוד, לבן, אדום וסגול",
+    "growthType": "שיח גדול, ירוק-עד",
+    "care": {
+      "he": "צמח עמיד מאוד לחום וליובש לאחר התבססות. מעדיף שמש מלאה וקרקע מנוקזת. ניתן לגזום לעיצוב ולשמירה על גודל מתאים. כל חלקי הצמח רעילים מאוד בבליעה, ויש להיזהר גם ממגע עם המוהל.",
+      "en": "Very tolerant of heat and drought once established. Prefers full sun and well-drained soil. Can be pruned to maintain its shape and size. All parts of the plant are highly toxic if ingested, and its sap may also cause irritation."
+    },
+    "tags": [
+      "shrubs",
+      "flowers",
+      "sun",
+      "garden",
+      "drought"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-סיגלית אוסטרלית",
+    "name": {
+      "he": "סיגלית אוסטרלית",
+      "en": "Australian Violet"
+    },
+    "botanical": "Viola hederacea",
+    "description": {
+      "he": "צמח משתרע ונמוך בעל עלים קטנים ועגולים ופרחים עדינים בגווני לבן וסגול. יוצר מרבד ירוק ופורח ומתאים במיוחד לאזורים מוצלים ולחים.",
+      "en": "A low-growing, spreading plant with small rounded leaves and delicate white and purple flowers. Forms an attractive flowering carpet, especially in moist, shaded areas."
+    },
+    "light": "חצי צל עד צל מואר",
+    "flowering": {
+      "he": "רוב השנה בתנאים מתאימים, בעיקר באביב ובקיץ",
+      "en": "Most of the year in suitable conditions, especially spring and summer"
+    },
+    "flowerColor": "לבן וסגול",
+    "growthType": "עשבוני רב שנתי, משתרע",
+    "care": {
+      "he": "מעדיפה קרקע עשירה ולחה באופן קבוע אך מנוקזת היטב. מתאימה למקומות מוצלים וקרירים יחסית. רגישה ליובש ולחום קיצוני, ולכן באקלים הישראלי חשוב להגן עליה משמש צהריים ולשמור על לחות הקרקע.",
+      "en": "Prefers rich, consistently moist but well-drained soil. Suits shaded and relatively cool locations. Sensitive to drought and extreme heat, so protect it from harsh midday sun and keep the soil moist."
+    },
+    "tags": [
+      "spreading",
+      "plants",
+      "flowers",
+      "partial",
+      "shaded",
+      "garden",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-דיכונדרה",
+    "name": {
+      "he": "דיכונדרה",
+      "en": "Kidney Weed"
+    },
+    "botanical": "Dichondra repens",
+    "description": {
+      "he": "צמח כיסוי קרקע נמוך בעל עלים קטנים ועגולים בצבע ירוק. יוצר מרבד צפוף ורך ומתאים למילוי שטחים בין צמחים, לכיסוי קרקע ולשתילה בין אבני מדרך.",
+      "en": "A low-growing groundcover with small, rounded green leaves. Forms a dense, soft carpet and is suitable for filling spaces between plants, covering soil and planting between stepping stones."
+    },
+    "light": "חצי צל עד צל מואר",
+    "flowering": {
+      "he": "אביב עד קיץ, פריחה קטנה ולא בולטת",
+      "en": "Spring to summer, with small inconspicuous flowers"
+    },
+    "flowerColor": "ירקרק-לבן",
+    "growthType": "עשבוני רב שנתי, משתרע",
+    "care": {
+      "he": "מעדיפה קרקע מנוקזת ולחה במידה. מתאימה במיוחד לחצי צל ולצל מואר, אך יכולה לגדול גם בשמש מתונה. אינה אוהבת יובש ממושך או דריכה כבדה.",
+      "en": "Prefers well-drained soil with moderate moisture. Particularly suitable for partial shade and bright shade, but can also grow in mild sun. Does not tolerate prolonged dryness or heavy foot traffic."
+    },
+    "tags": [
+      "spreading",
+      "plants",
+      "partial",
+      "shade",
+      "garden",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-דיכונדרה כסופה",
+    "name": {
+      "he": "דיכונדרה כסופה",
+      "en": "Silver Falls Dichondra"
+    },
+    "botanical": "Dichondra argentea 'Silver Falls'",
+    "description": {
+      "he": "צמח נשפך בעל עלים קטנים ועגולים בגוון כסוף-אפור. יוצר מפלים מרשימים מעבר לשולי אדניות וסלים תלויים ומתאים גם לכיסוי קרקע.",
+      "en": "A trailing plant with small, rounded silvery-grey leaves. Creates attractive cascading growth over planter edges and hanging baskets, and can also be used as groundcover."
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "קיץ, פריחה קטנה ולא משמעותית",
+      "en": "Summer, with small inconspicuous flowers"
+    },
+    "flowerColor": "צהבהב-ירקרק",
+    "growthType": "עשבוני רב שנתי, משתרע ונשפך",
+    "care": {
+      "he": "מעדיפה שמש וקרקע מנוקזת היטב. חסכונית יחסית במים ועמידה לחום וליובש לאחר התבססות. חשוב להימנע מהשקיית יתר ומקרקע כבדה ורטובה.",
+      "en": "Prefers sunny locations and well-drained soil. Relatively drought and heat tolerant once established. Avoid overwatering and heavy, waterlogged soil."
+    },
+    "tags": [
+      "spreading",
+      "plants",
+      "sun",
+      "partial",
+      "balcony",
+      "garden",
+      "drought"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-וידליה",
+    "name": {
+      "he": "וידליה",
+      "en": "Wedelia"
+    },
+    "botanical": "Sphagneticola trilobata",
+    "description": {
+      "he": "צמח משתרע ונמרץ בעל עלים ירוקים מבריקים ופרחים צהובים דמויי חרצית. מתפשט במהירות ויוצר כיסוי קרקע צפוף.",
+      "en": "A vigorous spreading plant with glossy green leaves and bright yellow, daisy-like flowers. Spreads rapidly to form dense groundcover."
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "רוב השנה בתנאים חמים",
+      "en": "Most of the year in warm conditions"
+    },
+    "flowerColor": "צהוב",
+    "growthType": "עשבוני רב שנתי, משתרע",
+    "care": {
+      "he": "צמח חזק ומהיר צימוח, עמיד לחום ומתמודד עם מגוון תנאים. דורש גיזום וריסון כדי שלא ישתלט על שטחים סמוכים. חשוב לבדוק התאמה לשתילה באזור לפני השימוש בו, בשל נטייתו להתפשט באגרסיביות.",
+      "en": "A vigorous, fast-growing plant that tolerates heat and a range of conditions. Requires trimming and containment to prevent it from overtaking nearby areas. Check its suitability for the planting location because of its aggressive spreading habit."
+    },
+    "tags": [
+      "spreading",
+      "plants",
+      "flowers",
+      "sun",
+      "partial",
+      "garden",
+      "drought"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-פיקוס פומילה",
+    "name": {
+      "he": "פיקוס פומילה",
+      "en": "Creeping Fig"
+    },
+    "botanical": "Ficus pumila",
+    "description": {
+      "he": "מטפס ירוק-עד בעל עלים קטנים וצפופים, הנצמד למשטחים ומכסה קירות, גדרות ועמודים. מתאים גם לגידול בעציצים ובסלים תלויים.",
+      "en": "An evergreen climbing plant with small, dense leaves that cling to surfaces and cover walls, fences and pillars. Also suitable for containers and hanging baskets."
+    },
+    "light": "חצי צל עד צל מואר",
+    "flowering": {
+      "he": "פריחה לא משמעותית בגידול נוי",
+      "en": "Flowers are insignificant in ornamental cultivation"
+    },
+    "flowerColor": "לא משמעותי",
+    "growthType": "מטפס נצמד, ירוק-עד",
+    "care": {
+      "he": "מעדיף קרקע לחה ומנוקזת היטב ותנאי חצי צל או צל מואר. זקוק להשקיה סדירה, במיוחד בקיץ. עלול להיצמד בחוזקה לקירות ולמשטחים ולגרום נזק לציפויים או לטיח רופף.",
+      "en": "Prefers moist, well-drained soil and partial shade or bright shade. Requires regular watering, especially in summer. Can cling strongly to walls and surfaces and may damage loose plaster or coatings."
+    },
+    "tags": [
+      "climbers",
+      "spreading",
+      "plants",
+      "partial",
+      "shade",
+      "shaded",
+      "garden",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-קליסיה זוחלת",
+    "name": {
+      "he": "קליסיה זוחלת",
+      "en": "Turtle Vine"
+    },
+    "botanical": "Callisia repens",
+    "description": {
+      "he": "צמח זוחל ונשפך בעל עלים קטנים וצפופים בגווני ירוק ולעיתים סגול. יוצר שטיח עלווה צפוף ומתאים לעציצים, אדניות וסלים תלויים.",
+      "en": "A creeping and trailing plant with small, dense leaves in shades of green and sometimes purple. Forms a lush foliage carpet and is suitable for pots, planters and hanging baskets."
+    },
+    "light": "צל מואר עד חצי צל",
+    "flowering": {
+      "he": "קיץ, פריחה קטנה ועדינה",
+      "en": "Summer, with small delicate flowers"
+    },
+    "flowerColor": "לבן",
+    "growthType": "עשבוני רב שנתי, משתרע ונשפך",
+    "care": {
+      "he": "מעדיפה אור טבעי חזק ללא שמש צהריים ישירה. יש לשתול בקרקע קלה ומנוקזת ולהשקות כאשר השכבה העליונה מתחילה להתייבש. רגישה לעודף מים ולקור.",
+      "en": "Prefers bright indirect light without harsh midday sun. Plant in a light, well-drained growing medium and water when the top layer begins to dry. Sensitive to overwatering and cold."
+    },
+    "tags": [
+      "spreading",
+      "plants",
+      "shade",
+      "partial",
+      "balcony",
+      "indoor"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-קיסוס",
+    "name": {
+      "he": "קיסוס",
+      "en": "English Ivy"
+    },
+    "botanical": "Hedera helix",
+    "description": {
+      "he": "מטפס ירוק-עד בעל עלים מעוצבים ומבריקים. נצמד למשטחים באמצעות שורשי אחיזה ויכול לכסות קירות, גדרות וקרקע. קיים במגוון זנים בעלי צורות וצבעי עלים שונים.",
+      "en": "An evergreen climbing plant with attractive, glossy leaves. Attaches to surfaces using aerial roots and can cover walls, fences and ground. Available in many varieties with different leaf shapes and colours."
+    },
+    "light": "צל מלא עד חצי צל",
+    "flowering": {
+      "he": "סתיו בצמחים בוגרים",
+      "en": "Autumn on mature plants"
+    },
+    "flowerColor": "ירקרק-צהוב",
+    "growthType": "מטפס מעוצה, ירוק-עד",
+    "care": {
+      "he": "מעדיף קרקע מנוקזת ולחה במידה. מתאים במיוחד לצל ולחצי צל, אך יכול לגדול גם בשמש מתונה לאחר הסתגלות. דורש גיזום תקופתי לשליטה בצמיחה. יש להיזהר מהתפשטות ומהיצמדות למשטחים רגישים.",
+      "en": "Prefers moderately moist, well-drained soil. Particularly suited to shade and partial shade, but can grow in mild sun once acclimated. Requires occasional pruning to control growth. Be mindful of spreading and attachment to sensitive surfaces."
+    },
+    "tags": [
+      "climbers",
+      "spreading",
+      "plants",
+      "shaded",
+      "shade",
+      "partial",
+      "garden",
+      "balcony"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-חבלבל מאוריטני",
+    "name": {
+      "he": "חבלבל מאוריטני",
+      "en": "Blue Rock Bindweed"
+    },
+    "botanical": "Convolvulus sabatius subsp. mauritanicus",
+    "description": {
+      "he": "צמח משתרע ונשפך בעל עלים קטנים ופרחים דמויי משפך בגוון כחול-סגול. מתאים לכיסוי קרקע, למסלעות, לאדניות ולנשפך מעל קירות.",
+      "en": "A spreading and trailing plant with small leaves and funnel-shaped blue-purple flowers. Suitable for groundcover, rock gardens, planters and cascading over walls."
+    },
+    "light": "שמש מלאה",
+    "flowering": {
+      "he": "אביב עד סתיו, בהתאם לתנאים",
+      "en": "Spring to autumn, depending on conditions"
+    },
+    "flowerColor": "כחול-סגול",
+    "growthType": "עשבוני רב שנתי, משתרע ונשפך",
+    "care": {
+      "he": "מעדיף שמש מלאה וקרקע מנוקזת היטב. עמיד יחסית ליובש לאחר התבססות ומתאים במיוחד למסלעות ולאדניות. מומלץ לגזום קלות כדי לעודד הסתעפות ולשמור על מראה צפוף.",
+      "en": "Prefers full sun and well-drained soil. Relatively drought tolerant once established and particularly suitable for rock gardens and planters. Light pruning encourages branching and keeps the plant compact."
+    },
+    "tags": [
+      "spreading",
+      "plants",
+      "flowers",
+      "sun",
+      "garden",
+      "balcony",
+      "drought"
+    ],
+    "water": null,
+    "image": ""
+  },
+  {
+    "id": "catalog-ויטידיניה אוסטרלית",
+    "name": {
+      "he": "ויטידיניה אוסטרלית",
+      "en": "New Holland Daisy"
+    },
+    "botanical": "Vittadinia australis",
+    "description": {
+      "he": "צמח עשבוני נמוך בעל צימוח משתרע או זקוף למחצה, עלים קטנים ופרחים דמויי חרצית. מתאים לשילוב בערוגות טבעיות ולכיסוי שטחים קטנים.",
+      "en": "A low-growing herbaceous plant with spreading to semi-upright growth, small leaves and daisy-like flowers. Suitable for naturalistic garden beds and covering small areas."
+    },
+    "light": "שמש מלאה עד חצי צל",
+    "flowering": {
+      "he": "אביב עד קיץ",
+      "en": "Spring to summer"
+    },
+    "flowerColor": "לבן עם מרכז צהוב",
+    "growthType": "עשבוני רב שנתי או בן שיח נמוך",
+    "care": {
+      "he": "מעדיפה קרקע מנוקזת היטב ושמש מלאה עד חצי צל. לאחר התבססות יכולה להתמודד עם תקופות יובש. מומלץ להימנע מעודף השקיה ומקרקע כבדה.",
+      "en": "Prefers well-drained soil and full sun to partial shade. Can tolerate periods of dryness once established. Avoid overwatering and heavy soil."
+    },
+    "tags": [
+      "spreading",
+      "plants",
+      "flowers",
+      "sun",
+      "partial",
+      "garden",
+      "drought"
+    ],
+    "water": null,
+    "image": ""
+  }
+]

@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { getPlants, plants } from "./plants.js";
 
 test("the supplied collection replaces the sample plants without invented photos or watering", () => {
-  assert.equal(plants.length, 45);
-  assert.equal(new Set(plants.map((plant) => plant.id)).size, 45);
+  assert.equal(plants.length, 55);
+  assert.equal(new Set(plants.map((plant) => plant.id)).size, 55);
   assert.ok(plants.every((plant) => plant.image === "" && plant.water === null));
   assert.equal(plants.some((plant) => plant.id === "olive"), false);
   const unknown = plants.find((plant) => plant.name.he === "מורדניה");
@@ -35,8 +35,9 @@ test("combines type and lighting filters using the supplied conditions", () => {
 });
 
 test("filters spreading and trailing plants together with lighting", () => {
-  assert.deepEqual(getPlants({ selected: ["spreading"] }).map((plant) => plant.name.he), ["פלקטרנטוס רוי גולד", "וינקה מג'ור"]);
-  assert.deepEqual(getPlants({ selected: ["spreading", "shaded"] }).map((plant) => plant.name.he), ["וינקה מג'ור"]);
+  assert.deepEqual(getPlants({ selected: ["spreading"], query: "פלקטרנטוס רוי גולד" }).map((plant) => plant.name.he), ["פלקטרנטוס רוי גולד"]);
+  assert.deepEqual(getPlants({ selected: ["spreading", "shaded"], query: "וינקה מג'ור" }).map((plant) => plant.name.he), ["וינקה מג'ור"]);
+  assert.deepEqual(getPlants({ selected: ["spreading", "shaded"], query: "סיגלית אוסטרלית" }).map((plant) => plant.name.he), ["סיגלית אוסטרלית"]);
 });
 
 test("sorts by localized name without changing recommended order", () => {

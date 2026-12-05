@@ -1,5 +1,7 @@
 import { filterGroups, tags } from "./plants.js";
-import { getPlantImageUrl, loadPlantCollection, saveCustomPlant, updatePlant } from "./plant-storage.js";
+import { getPlantImageUrl, isRepositoryImagePath, loadPlantCollection, saveCustomPlant, updatePlant } from "./plant-storage.js";
+import { isLocalDevelopment } from "./auth.js";
+import { setupAuthControls } from "./auth-ui.js";
 
 const form = document.querySelector("#plant-form");
 const tagFields = document.querySelector("#tag-fields");
@@ -22,6 +24,19 @@ function showMessage(message, error = false) {
 
 let editing = null;
 const editId = new URLSearchParams(location.search).get("edit");
+let authState = { canEdit: isLocalDevelopment() };
+let repositoryReady = false;
+const localUploads = isLocalDevelopment();
+form.elements.image.closest("label").hidden = !localUploads;
+document.querySelector("#repository-image-field").hidden = localUploads;
+
+function updateFormAvailability() {
+  const enabled = authState.canEdit && repositoryReady;
+  form.querySelectorAll("input, textarea, select, button").forEach((control) => {
+    control.disabled = !enabled;
+  });
+}
+
 function showCurrentImage(plant) {
   const current = document.querySelector("#current-image");
   const preview = document.querySelector("#image-preview");
@@ -30,6 +45,7 @@ function showCurrentImage(plant) {
   preview.hidden = false;
   previewError.hidden = true;
   form.elements.removeImage.checked = false;
+  form.elements.imagePath.value = plant.image.startsWith("/images/") ? plant.image : "";
   if (plant.image) preview.src = getPlantImageUrl(plant, 240, 80);
   else preview.removeAttribute("src");
 }
@@ -39,39 +55,60 @@ document.querySelector("#image-preview").addEventListener("error", () => {
   document.querySelector("#image-preview-error").hidden = false;
 });
 
-if (editId !== null) {
+function populateEditor(plant) {
+  if (editId === null) return;
+  if (!plant) throw new Error("Plant not found");
+  editing = plant;
   document.title = "עריכת כרטיס | מדריך צמחים";
   document.querySelector("#editor-title").textContent = "עריכת כרטיס צמח";
   document.querySelector("#editor-intro").textContent = "עדכנו את פרטי הצמח. רק שם הצמח הוא שדה חובה.";
   document.querySelector('button[type="submit"]').textContent = "שמירת השינויים";
-  try {
-    editing = loadPlantCollection().find((plant) => plant.id === editId);
-    if (!editing) throw new Error("Plant not found");
-    form.elements.nameHe.value = editing.name.he;
-    form.elements.botanical.value = editing.botanical;
-    form.elements.descriptionHe.value = editing.description.he;
-    form.elements.growthType.value = editing.growthType || "";
-    form.elements.light.value = editing.light || "";
-    form.elements.floweringHe.value = editing.flowering.he;
-    form.elements.flowerColor.value = editing.flowerColor || "";
-    form.elements.careHe.value = editing.care.he;
-    form.elements.water.value = editing.water === null ? "" : String(editing.water);
-    tagFields.querySelectorAll("input").forEach((input) => { input.checked = editing.tags.includes(input.value); });
-    showCurrentImage(editing);
-  } catch (error) {
-    console.error("Unable to load plant for editing:", error);
-    form.querySelectorAll("input, textarea, select, button").forEach((control) => { control.disabled = true; });
-    showMessage("לא ניתן לטעון את הכרטיס לעריכה. בדקו שהוא קיים ושנתוני האתר נגישים.", true);
-  }
+  form.elements.nameHe.value = editing.name.he;
+  form.elements.botanical.value = editing.botanical;
+  form.elements.descriptionHe.value = editing.description.he;
+  form.elements.growthType.value = editing.growthType || "";
+  form.elements.light.value = editing.light || "";
+  form.elements.floweringHe.value = editing.flowering.he;
+  form.elements.flowerColor.value = editing.flowerColor || "";
+  form.elements.careHe.value = editing.care.he;
+  form.elements.water.value = editing.water === null ? "" : String(editing.water);
+  tagFields.querySelectorAll("input").forEach((input) => { input.checked = editing.tags.includes(input.value); });
+  showCurrentImage(editing);
 }
+
+setupAuthControls("auth-button", "auth-status", (state) => {
+  authState = state;
+  updateFormAvailability();
+});
+
+async function loadEditor() {
+  try {
+    populateEditor(loadPlantCollection().find((plant) => plant.id === editId));
+    repositoryReady = true;
+  } catch (error) {
+    console.error("Unable to load plant editor:", error);
+    repositoryReady = false;
+    showMessage(editId === null
+      ? "לא ניתן לטעון את מאגר הצמחים. נסו לרענן את הדף."
+      : "לא ניתן לטעון את הכרטיס לעריכה. בדקו שהוא קיים ושנתוני המאגר נגישים.", true);
+  }
+  updateFormAvailability();
+}
+
+updateFormAvailability();
+loadEditor();
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (editId !== null && !editing) return;
+  if (!authState.canEdit || !repositoryReady || (editId !== null && !editing)) return;
   const data = new FormData(form);
   const value = (key) => String(data.get(key) || "").trim();
   if (!value("nameHe")) {
     showMessage("יש להזין את שם הצמח.", true);
+    return;
+  }
+  if (!localUploads && value("imagePath") && !isRepositoryImagePath(value("imagePath"))) {
+    showMessage("יש להזין נתיב תמונה תקין בתוך תיקיית images במאגר, למשל /images/my-plant.jpg.", true);
     return;
   }
   const image = form.elements.image.files[0];
@@ -92,14 +129,15 @@ form.addEventListener("submit", async (event) => {
     care: { he: value("careHe"), en: editing ? editing.care.en : "" },
     tags: data.getAll("tags"),
     water: value("water") ? Number(value("water")) : null,
-    image: editing && !form.elements.removeImage.checked ? editing.image : "",
+    image: form.elements.removeImage.checked ? "" : localUploads ? (editing?.image || "") : value("imagePath"),
   };
   const submit = form.querySelector('button[type="submit"]');
   submit.disabled = true;
   let uploadedPath = "";
-  let failureMessage = "לא ניתן להעלות את התמונה. ודאו שהשרת המקומי פועל ונסו שוב.";
+  let failureMessage = "לא ניתן לשמור את הכרטיס. בדקו את נתוני הדפדפן ואת נתיב התמונה במאגר.";
   try {
-    if (image) {
+    if (image && localUploads) {
+      failureMessage = "לא ניתן להעלות את התמונה. ודאו שהשרת המקומי פועל ונסו שוב.";
       const response = await fetch("/api/images", {
         method: "POST",
         headers: { "Content-Type": "application/octet-stream" },
@@ -114,19 +152,19 @@ form.addEventListener("submit", async (event) => {
       uploadedPath = result.path;
       plant.image = uploadedPath;
     }
-    failureMessage = "לא ניתן לשמור את הכרטיס בדפדפן. בדקו את הרשאות האחסון ונסו שוב.";
+    failureMessage = "לא ניתן לשמור את הכרטיס בדפדפן. בדקו את הרשאות האחסון ואת נתיב התמונה ונסו שוב.";
     if (editing) {
       updatePlant(plant);
       uploadedPath = "";
       editing = plant;
       form.elements.image.value = "";
       showCurrentImage(plant);
-      showMessage("השינויים נשמרו! ניתן לחזור למדריך כדי לראות אותם.");
+      showMessage("השינויים נשמרו כטיוטה בדפדפן! חזרו למדריך וייצאו את האוסף לפרסום.");
     } else {
       saveCustomPlant(plant);
       uploadedPath = "";
       form.reset();
-      showMessage("הכרטיס נשמר! ניתן לחזור למדריך כדי לראות אותו.");
+      showMessage("הכרטיס נשמר כטיוטה בדפדפן! חזרו למדריך וייצאו את האוסף לפרסום.");
     }
   } catch (error) {
     console.error("Unable to save plant:", error);
@@ -142,6 +180,6 @@ form.addEventListener("submit", async (event) => {
     }
     showMessage(message, true);
   } finally {
-    submit.disabled = false;
+    submit.disabled = !authState.canEdit || !repositoryReady;
   }
 });

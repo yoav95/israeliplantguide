@@ -3,6 +3,10 @@ import { plants, tags } from "./plants.js";
 const storageKey = "plant-guide-custom-plants";
 const editsKey = "plant-guide-sample-edits";
 const deletedKey = "plant-guide-deleted-catalog-plants";
+export function isRepositoryImagePath(path) {
+  return /^\/images\/[A-Za-z0-9._/-]+$/.test(path) &&
+    path.slice(1).split("/").every((part) => part && part !== "." && part !== "..");
+}
 
 function isValidPlantData(plant, sample = false) {
   if (!plant || typeof plant !== "object" || typeof plant.id !== "string") return false;
@@ -15,7 +19,7 @@ function isValidPlantData(plant, sample = false) {
   if (!Array.isArray(plant.tags) || !plant.tags.every((tag) => typeof tag === "string" && Object.hasOwn(tags, tag))) return false;
   if (typeof plant.image !== "string") return false;
   if (plant.image && !(sample && /^photo-[a-zA-Z0-9-]+$/.test(plant.image)) &&
-      !/^\/images\/uploads\/[a-f0-9-]{36}\.(jpg|png|gif|webp)$/.test(plant.image)) {
+      !isRepositoryImagePath(plant.image)) {
     try {
       if (new URL(plant.image).protocol !== "https:") return false;
     } catch {
@@ -56,7 +60,7 @@ export function loadSampleEdits(storage = localStorage) {
   if (data === null) return [];
   const result = JSON.parse(data);
   if (!Array.isArray(result) ||
-      !result.every((plant) => isValidPlantData(plant, true) && !plant.id.startsWith("custom-")) ||
+      !result.every((plant) => isValidPlantData(plant, true)) ||
       new Set(result.map((plant) => plant.id)).size !== result.length) {
     throw new Error("Invalid saved plant edits");
   }
@@ -75,7 +79,8 @@ function loadDeletedPlants(storage) {
 }
 
 export function loadPlantCollection(storage = localStorage) {
-  const edits = new Map(loadSampleEdits(storage).map((plant) => [plant.id, plant]));
+  const custom = loadCustomPlants(storage);
+  const edits = new Map([...custom, ...loadSampleEdits(storage)].map((plant) => [plant.id, plant]));
   const deleted = new Set(loadDeletedPlants(storage));
   return [...plants.filter((plant) => !deleted.has(plant.id)).map((plant) => {
     const edited = edits.get(plant.id);
@@ -84,7 +89,15 @@ export function loadPlantCollection(storage = localStorage) {
       return { ...edited, tags: [...edited.tags, "spreading"] };
     }
     return edited;
-  }), ...loadCustomPlants(storage)];
+  }), ...custom.filter((plant) => !plants.some((published) => published.id === plant.id))];
+}
+
+export function exportPlantCollection(storage = localStorage) {
+  const collection = loadPlantCollection(storage);
+  if (collection.some((plant) => plant.image && !isRepositoryImagePath(plant.image))) {
+    throw new Error("Export requires repository-local image paths");
+  }
+  return `${JSON.stringify(collection.map(({ catalogTypeVersion, ...plant }) => plant), null, 2)}\n`;
 }
 
 export function updatePlant(plant, storage = localStorage) {
