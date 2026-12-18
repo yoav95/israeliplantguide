@@ -2,7 +2,10 @@ import { firebaseConfig } from "./firebase-config.js";
 
 const approvedEmails = new Set(["yoav.amenou@gmail.com", "amenou@gmail.com"]);
 const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-const useFirebaseLocally = new URLSearchParams(location.search).get("firebase") === "1";
+const firebaseParam = new URLSearchParams(location.search).get("firebase");
+// Remember the choice for this tab, so it survives navigation between the guide and the editor.
+if (isLocal && firebaseParam !== null) sessionStorage.setItem("plant-guide-firebase", firebaseParam);
+const useFirebaseLocally = isLocal && sessionStorage.getItem("plant-guide-firebase") === "1";
 const isConfigured = (!isLocal || useFirebaseLocally) && Object.values(firebaseConfig).every((value) =>
   typeof value === "string" && value.length > 0 && !value.startsWith("YOUR_")
 );
@@ -81,6 +84,11 @@ export async function signIn() {
   const provider = new firebase.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
   await firebase.signInWithPopup(firebase.auth, provider);
+}
+
+export async function getIdToken() {
+  if (!currentUser) throw new Error("Not signed in");
+  return currentUser.getIdToken();
 }
 
 export async function signOut() {

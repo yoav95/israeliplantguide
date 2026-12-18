@@ -20,6 +20,7 @@ test("uploads, serves and cleans up local images while rejecting invalid request
     body,
   });
   try {
+    assert.equal((await fetch(`${origin}/image-store.js`)).status, 200);
     assert.equal((await upload(image, { Origin: "http://example.com" })).status, 403);
     assert.equal((await upload(Buffer.from("not an image"))).status, 415);
     assert.equal((await upload(Buffer.alloc(5 * 1024 * 1024 + 1))).status, 413);

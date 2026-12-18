@@ -1,6 +1,7 @@
 import { filterGroups, tags, loadCatalog } from "./plants.js";
 import { getPlantImageUrl, isRepositoryImagePath, loadPlantCollection, saveCustomPlant, updatePlant } from "./plant-storage.js";
-import { isLocalDevelopment } from "./auth.js";
+import { deleteFirebaseImage, downloadImage, isFirebaseImage, loadFirebaseImageUrl, prepareImage, uploadFirebaseImage } from "./image-store.js";
+import { getIdToken, isLocalDevelopment } from "./auth.js";
 import { setupAuthControls } from "./auth-ui.js";
 
 const form = document.querySelector("#plant-form");
@@ -26,34 +27,145 @@ let editing = null;
 const editId = new URLSearchParams(location.search).get("edit");
 let authState = { canEdit: isLocalDevelopment() };
 let repositoryReady = false;
+let saving = false;
 const localUploads = isLocalDevelopment();
-form.elements.image.closest("label").hidden = !localUploads;
-document.querySelector("#repository-image-field").hidden = localUploads;
 
 function updateFormAvailability() {
-  const enabled = authState.canEdit && repositoryReady;
+  const enabled = authState.canEdit && repositoryReady && !saving;
   form.querySelectorAll("input, textarea, select, button").forEach((control) => {
     control.disabled = !enabled;
   });
 }
 
-function showCurrentImage(plant) {
-  const current = document.querySelector("#current-image");
-  const preview = document.querySelector("#image-preview");
-  const previewError = document.querySelector("#image-preview-error");
-  current.hidden = !plant.image;
+const imageMessages = {
+  "invalid-url": "יש להזין קישור מלא לתמונה שמתחיל ב-https://.",
+  "download-failed": "לא ניתן להוריד את התמונה מהקישור. ייתכן שהאתר חוסם העתקה. שמרו את התמונה במכשיר והעלו אותה כקובץ.",
+  "too-large": "התמונה גדולה מדי. בחרו תמונה בגודל של עד 20MB.",
+  unsupported: "הקובץ אינו תמונה נתמכת. בחרו JPG, PNG, GIF או WebP; בקישור, ודאו שהוא מוביל לתמונה עצמה ולא לדף.",
+};
+const imageStatus = document.querySelector("#image-status");
+const defaultImageStatus = imageStatus.textContent;
+const preview = document.querySelector("#image-preview");
+const previewError = document.querySelector("#image-preview-error");
+let previewId = 0;
+// The image chosen to replace the current one: a promise of { path } or { blob }.
+let selectedImage = null;
+
+function showImageStatus(message = defaultImageStatus, error = false) {
+  imageStatus.textContent = message;
+  imageStatus.classList.toggle("error", error);
+}
+
+function showPreview(src, isNew) {
+  if (preview.src.startsWith("blob:") && preview.dataset.temporary) URL.revokeObjectURL(preview.src);
+  delete preview.dataset.temporary;
+  document.querySelector("#current-image").hidden = !src;
+  document.querySelector("#image-caption").textContent = isNew ? "התמונה החדשה" : "התמונה הנוכחית";
+  document.querySelector("#remove-image-field").hidden = isNew;
+  document.querySelector("#cancel-image").hidden = !isNew;
   preview.hidden = false;
   previewError.hidden = true;
-  form.elements.removeImage.checked = false;
-  form.elements.imagePath.value = plant.image.startsWith("/images/") ? plant.image : "";
-  if (plant.image) preview.src = getPlantImageUrl(plant, 240, 80);
+  if (src) preview.src = src;
   else preview.removeAttribute("src");
 }
 
-document.querySelector("#image-preview").addEventListener("error", () => {
-  document.querySelector("#image-preview").hidden = true;
-  document.querySelector("#image-preview-error").hidden = false;
+function showPreviewError() {
+  preview.hidden = true;
+  previewError.hidden = false;
+}
+preview.addEventListener("error", showPreviewError);
+
+async function showCurrentImage() {
+  const id = ++previewId;
+  selectedImage = null;
+  form.elements.image.value = "";
+  form.elements.imageUrl.value = "";
+  form.elements.removeImage.checked = false;
+  showImageStatus();
+  const plant = editing || { image: "" };
+  if (!isFirebaseImage(plant.image)) {
+    showPreview(getPlantImageUrl(plant, 240, 80), false);
+    return;
+  }
+  showPreview("", false);
+  try {
+    const url = await loadFirebaseImageUrl(plant.image);
+    if (id === previewId) showPreview(url, false);
+  } catch (error) {
+    console.error("Unable to load stored image:", error);
+    if (id !== previewId) return;
+    document.querySelector("#current-image").hidden = false;
+    showPreviewError();
+  }
+}
+
+async function selectImage(load) {
+  const id = ++previewId;
+  form.elements.removeImage.checked = false;
+  showImageStatus("מכינים את התמונה...");
+  const loading = load();
+  selectedImage = loading;
+  try {
+    const { path, blob } = await loading;
+    if (id !== previewId) return;
+    showPreview(path || URL.createObjectURL(blob), true);
+    if (blob) preview.dataset.temporary = "true";
+    showImageStatus("התמונה מוכנה ותישמר עם הכרטיס.");
+  } catch (error) {
+    console.error("Unable to prepare image:", error);
+    if (id !== previewId) return;
+    await showCurrentImage();
+    showImageStatus(imageErrorMessage(error), true);
+  }
+}
+
+function imageErrorMessage(error) {
+  return imageMessages[error.code] || "לא ניתן לעבד את התמונה. נסו תמונה אחרת.";
+}
+
+form.elements.image.addEventListener("change", () => {
+  const file = form.elements.image.files[0];
+  if (!file) {
+    showCurrentImage();
+    return;
+  }
+  form.elements.imageUrl.value = "";
+  selectImage(async () => ({ blob: await prepareImage(file) }));
 });
+
+form.elements.imageUrl.addEventListener("change", () => {
+  const address = form.elements.imageUrl.value.trim();
+  if (!address) {
+    showCurrentImage();
+    return;
+  }
+  form.elements.image.value = "";
+  selectImage(async () => isRepositoryImagePath(address)
+    ? { path: address }
+    : { blob: await prepareImage(await downloadImage(address)) });
+});
+
+document.querySelector("#cancel-image").addEventListener("click", showCurrentImage);
+
+async function storeImage(blob) {
+  if (!localUploads) return uploadFirebaseImage(blob, await getIdToken());
+  const response = await fetch("/api/images", {
+    method: "POST",
+    headers: { "Content-Type": "application/octet-stream" },
+    body: blob,
+  });
+  if (!response.ok) throw new Error(`Image upload failed: ${response.status}`);
+  return (await response.json()).path;
+}
+
+async function removeStoredImage(image) {
+  if (isFirebaseImage(image)) {
+    await deleteFirebaseImage(image, await getIdToken());
+    return;
+  }
+  const response = await fetch(image, { method: "DELETE" });
+  if (!response.ok) throw new Error(`Image cleanup failed: ${response.status}`);
+}
 
 function populateEditor(plant) {
   if (editId === null) return;
@@ -73,7 +185,7 @@ function populateEditor(plant) {
   form.elements.careHe.value = editing.care.he;
   form.elements.water.value = editing.water === null ? "" : String(editing.water);
   tagFields.querySelectorAll("input").forEach((input) => { input.checked = editing.tags.includes(input.value); });
-  showCurrentImage(editing);
+  showCurrentImage();
 }
 
 setupAuthControls("auth-button", "auth-status", (state) => {
@@ -101,20 +213,11 @@ loadEditor();
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!authState.canEdit || !repositoryReady || (editId !== null && !editing)) return;
+  if (saving || !authState.canEdit || !repositoryReady || (editId !== null && !editing)) return;
   const data = new FormData(form);
   const value = (key) => String(data.get(key) || "").trim();
   if (!value("nameHe")) {
     showMessage("יש להזין את שם הצמח.", true);
-    return;
-  }
-  if (!localUploads && value("imagePath") && !isRepositoryImagePath(value("imagePath"))) {
-    showMessage("יש להזין נתיב תמונה תקין בתוך תיקיית images במאגר, למשל /images/my-plant.jpg.", true);
-    return;
-  }
-  const image = form.elements.image.files[0];
-  if (image && image.size > 5 * 1024 * 1024) {
-    showMessage("התמונה גדולה מדי. בחרו קובץ בגודל של עד 5MB.", true);
     return;
   }
   const plant = {
@@ -130,57 +233,53 @@ form.addEventListener("submit", async (event) => {
     care: { he: value("careHe"), en: editing ? editing.care.en : "" },
     tags: data.getAll("tags"),
     water: value("water") ? Number(value("water")) : null,
-    image: form.elements.removeImage.checked ? "" : localUploads ? (editing?.image || "") : value("imagePath"),
+    image: form.elements.removeImage.checked ? "" : (editing?.image || ""),
   };
-  const submit = form.querySelector('button[type="submit"]');
-  submit.disabled = true;
+  const newImage = selectedImage;
+  saving = true;
+  updateFormAvailability();
   let uploadedPath = "";
   let failureMessage = "לא ניתן לשמור את הכרטיס. בדקו את נתוני הדפדפן ואת נתיב התמונה במאגר.";
   try {
-    if (image && localUploads) {
-      failureMessage = "לא ניתן להעלות את התמונה. ודאו שהשרת המקומי פועל ונסו שוב.";
-      const response = await fetch("/api/images", {
-        method: "POST",
-        headers: { "Content-Type": "application/octet-stream" },
-        body: image,
-      });
-      if (!response.ok) {
-        if (response.status === 413) failureMessage = "התמונה גדולה מדי. בחרו קובץ בגודל של עד 5MB.";
-        if (response.status === 415) failureMessage = "סוג התמונה אינו נתמך. בחרו קובץ JPG, PNG, GIF או WebP.";
-        throw new Error(`Image upload failed: ${response.status}`);
+    if (newImage) {
+      const { path, blob } = await newImage;
+      if (blob) {
+        failureMessage = localUploads
+          ? "לא ניתן להעלות את התמונה. ודאו שהשרת המקומי פועל ונסו שוב."
+          : "לא ניתן להעלות את התמונה ל-Firebase. בדקו את החיבור ואת ההתחברות ונסו שוב.";
+        showMessage("מעלים את התמונה...");
+        uploadedPath = await storeImage(blob);
       }
-      const result = await response.json();
-      uploadedPath = result.path;
-      plant.image = uploadedPath;
+      plant.image = path || uploadedPath;
     }
     failureMessage = "לא ניתן לשמור את הכרטיס בדפדפן. בדקו את הרשאות האחסון ואת נתיב התמונה ונסו שוב.";
     if (editing) {
       updatePlant(plant);
       uploadedPath = "";
       editing = plant;
-      form.elements.image.value = "";
-      showCurrentImage(plant);
+      showCurrentImage();
       showMessage("השינויים נשמרו כטיוטה בדפדפן! חזרו למדריך וייצאו את האוסף לפרסום.");
     } else {
       saveCustomPlant(plant);
       uploadedPath = "";
       form.reset();
+      showCurrentImage();
       showMessage("הכרטיס נשמר כטיוטה בדפדפן! חזרו למדריך וייצאו את האוסף לפרסום.");
     }
   } catch (error) {
     console.error("Unable to save plant:", error);
-    let message = failureMessage;
+    let message = imageMessages[error.code] || failureMessage;
     if (uploadedPath) {
       try {
-        const cleanup = await fetch(uploadedPath, { method: "DELETE" });
-        if (!cleanup.ok) throw new Error(`Image cleanup failed: ${cleanup.status}`);
+        await removeStoredImage(uploadedPath);
       } catch (cleanupError) {
         console.error("Unable to remove uploaded image:", cleanupError);
-        message += ` התמונה נשארה בשרת: ${uploadedPath}`;
+        message += ` התמונה נשארה באחסון: ${uploadedPath}`;
       }
     }
     showMessage(message, true);
   } finally {
-    submit.disabled = !authState.canEdit || !repositoryReady;
+    saving = false;
+    updateFormAvailability();
   }
 });

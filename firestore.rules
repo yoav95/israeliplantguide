@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Keep this list in sync with approvedEmails in auth.js.
+    function isEditor() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['yoav.amenou@gmail.com', 'amenou@gmail.com'];
+    }
+
+    match /images/{imageId} {
+      allow get: if true;
+      allow create: if isEditor()
+        && request.resource.data.keys().hasOnly(['data', 'contentType', 'createdAt'])
+        && request.resource.data.data is bytes
+        && request.resource.data.data.size() <= 409600
+        && request.resource.data.contentType == 'image/jpeg'
+        && request.resource.data.createdAt is timestamp;
+      allow delete: if isEditor();
+    }
+  }
+}

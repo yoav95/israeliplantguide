@@ -38,6 +38,17 @@ test("manual export includes additions, edits and deletions with repository imag
   }
 });
 
+test("Firebase images can be saved and exported while malformed references are rejected", () => {
+  const storage = memoryStorage();
+  const image = "firebase-image:12345678-1234-1234-1234-123456789abc";
+  saveCustomPlant({ ...plant, image }, storage);
+  assert.equal(JSON.parse(exportPlantCollection(storage)).find((item) => item.id === plant.id).image, image);
+  assert.equal(getPlantImageUrl({ ...plant, image }, 650, 80), "");
+  for (const invalid of ["firebase-image:", "firebase-image:../plants/x", `${image}?x`]) {
+    assert.throws(() => saveCustomPlant({ ...plant, image: invalid }, memoryStorage()), /Invalid/);
+  }
+});
+
 test("publishing a custom draft does not duplicate it and later edits and deletions persist", () => {
   const original = plants;
   const storage = memoryStorage();

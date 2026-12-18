@@ -1,4 +1,5 @@
 import { plants, tags } from "./plants.js";
+import { isFirebaseImage } from "./image-store.js";
 
 const storageKey = "plant-guide-custom-plants";
 const editsKey = "plant-guide-sample-edits";
@@ -19,7 +20,7 @@ function isValidPlantData(plant, sample = false) {
   if (!Array.isArray(plant.tags) || !plant.tags.every((tag) => typeof tag === "string" && Object.hasOwn(tags, tag))) return false;
   if (typeof plant.image !== "string") return false;
   if (plant.image && !(sample && /^photo-[a-zA-Z0-9-]+$/.test(plant.image)) &&
-      !isRepositoryImagePath(plant.image)) {
+      !isRepositoryImagePath(plant.image) && !isFirebaseImage(plant.image)) {
     try {
       if (new URL(plant.image).protocol !== "https:") return false;
     } catch {
@@ -34,6 +35,7 @@ export function isValidPlant(plant) {
 }
 
 export function getPlantImageUrl(plant, width, quality) {
+  if (isFirebaseImage(plant.image)) return "";
   if (!plant.image || plant.image.startsWith("/") || /^https:/i.test(plant.image)) return plant.image;
   return `https://images.unsplash.com/${plant.image}?auto=format&fit=crop&w=${width}&q=${quality}`;
 }
@@ -94,8 +96,8 @@ export function loadPlantCollection(storage = localStorage) {
 
 export function exportPlantCollection(storage = localStorage) {
   const collection = loadPlantCollection(storage);
-  if (collection.some((plant) => plant.image && !isRepositoryImagePath(plant.image))) {
-    throw new Error("Export requires repository-local image paths");
+  if (collection.some((plant) => plant.image && !isRepositoryImagePath(plant.image) && !isFirebaseImage(plant.image))) {
+    throw new Error("Export requires repository-local or Firebase images");
   }
   return `${JSON.stringify(collection.map(({ catalogTypeVersion, ...plant }) => plant), null, 2)}\n`;
 }

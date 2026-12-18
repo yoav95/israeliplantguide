@@ -1,5 +1,6 @@
 import { plants, tags, filterGroups, getPlants, loadCatalog } from "./plants.js";
 import { deletePlant, exportPlantCollection, getPlantImageUrl, loadPlantCollection } from "./plant-storage.js";
+import { isFirebaseImage, loadFirebaseImageUrl } from "./image-store.js";
 import { setupAuthControls } from "./auth-ui.js";
 
 const translations = {
@@ -46,9 +47,10 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&"
 const imageAlt = (plant) => `${plant.name[language]}${plant.image.startsWith("photo-") ? ` — ${t("sampleImage")}` : ""}`;
 const editUrl = (plant) => `create.html?edit=${encodeURIComponent(plant.id)}`;
 const imageMarkup = (plant, width, quality, loading = "") => {
+  const stored = isFirebaseImage(plant.image);
   const url = getPlantImageUrl(plant, width, quality);
   const position = plant.image.startsWith("photo-") ? (plants.find((sample) => sample.id === plant.id)?.position || "center") : "center";
-  return `<img ${url ? `src="${escapeHtml(url)}"` : "hidden"} alt="${escapeHtml(imageAlt(plant))}" ${loading} style="object-position:${position}"><span class="image-fallback" ${url ? "hidden" : ""}>${icon("leaf")}<span>${t("imageUnavailable")}</span></span>`;
+  return `<img ${stored ? `data-firebase-image="${escapeHtml(plant.image)}"` : url ? `src="${escapeHtml(url)}"` : "hidden"} alt="${escapeHtml(imageAlt(plant))}" ${loading} style="object-position:${position}"><span class="image-fallback" ${url || stored ? "hidden" : ""}>${icon("leaf")}<span>${t("imageUnavailable")}</span></span>`;
 };
 const extraDetail = (label, value) => value ? `<p class="plant-extra"><strong>${label}:</strong> ${escapeHtml(value)}</p>` : "";
 let selected = new Set();
@@ -98,14 +100,26 @@ function renderPlants() {
   attachImageFallbacks();
 }
 
+const storedImageObserver = new IntersectionObserver((entries) => {
+  entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+    storedImageObserver.unobserve(target);
+    loadFirebaseImageUrl(target.dataset.firebaseImage).then((url) => { target.src = url; }, (error) => {
+      console.error("Unable to load stored image:", error);
+      target.dispatchEvent(new Event("error"));
+    });
+  });
+}, { rootMargin: "300px" });
+
 function attachImageFallbacks() {
+  storedImageObserver.disconnect();
   document.querySelectorAll(".plant-image-button img, .dialog-image img").forEach((image) => {
     const showFallback = () => {
       image.hidden = true;
       image.nextElementSibling.hidden = false;
     };
     image.addEventListener("error", showFallback, { once: true });
-    if (image.complete && !image.naturalWidth) showFallback();
+    if (image.dataset.firebaseImage && !image.src) storedImageObserver.observe(image);
+    else if (image.complete && !image.naturalWidth) showFallback();
   });
 }
 
@@ -166,7 +180,7 @@ async function handleDelete(button) {
   if (!authState.canEdit || !catalogReady) return;
   const plant = collection.find((item) => item.id === button.dataset.delete);
   if (!plant) return;
-  const confirmation = `למחוק את ${plant.name[language]} מהטיוטה בדפדפן הזה? לפרסום המחיקה יש לייצא את האוסף ולעדכן את המאגר. קובצי תמונה יישארו בתיקיית התמונות.`;
+  const confirmation = `למחוק את ${plant.name[language]} מהטיוטה בדפדפן הזה? לפרסום המחיקה יש לייצא את האוסף ולעדכן את המאגר. קובצי תמונה יישארו באחסון.`;
   if (!window.confirm(confirmation)) return;
   try {
     deletePlant(plant.id);
@@ -231,7 +245,7 @@ document.querySelector("#export-button").addEventListener("click", () => {
   } catch (error) {
     console.error("Unable to export plant collection:", error);
     const message = document.querySelector("#storage-error");
-    message.textContent = "לא ניתן לייצא את האוסף. בדקו את נתוני הדפדפן וודאו שכל התמונות נמצאות בתיקיית images במאגר.";
+    message.textContent = "לא ניתן לייצא את האוסף. בדקו את נתוני הדפדפן וודאו שכל התמונות הועלו דרך העורך או נמצאות בתיקיית images במאגר.";
     message.hidden = false;
   }
 });

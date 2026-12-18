@@ -18,6 +18,7 @@ const files = new Map([
   ["/plants.json", ["plants.json", "application/json; charset=utf-8"]],
   ["/create.js", ["create.js", "text/javascript; charset=utf-8"]],
   ["/plant-storage.js", ["plant-storage.js", "text/javascript; charset=utf-8"]],
+  ["/image-store.js", ["image-store.js", "text/javascript; charset=utf-8"]],
   ["/auth.js", ["auth.js", "text/javascript; charset=utf-8"]],
   ["/auth-ui.js", ["auth-ui.js", "text/javascript; charset=utf-8"]],
   ["/firebase-config.js", ["firebase-config.js", "text/javascript; charset=utf-8"]],

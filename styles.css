@@ -158,7 +158,8 @@ dialog::backdrop{background:#10241db3;backdrop-filter:blur(4px)}
 .current-image img{width:120px;height:90px;object-fit:cover;border-radius:7px;background:#e8ecdf}
 .editor-form .current-image label{display:flex;align-items:center;gap:7px;font-weight:400}
 .current-image input{accent-color:var(--green)}
-.current-image p{margin:0;color:var(--muted)}
+.image-status{margin:14px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+.image-status.error{color:#873f30}
 .form-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .form-message{border:1px solid #cddfc7;background:#eff6eb;color:#315b35;padding:12px 14px;border-radius:8px;line-height:1.6;margin:0;font-size:12px}
 .form-message.error{border-color:#e4c4bc;background:#fff2ef;color:#873f30}

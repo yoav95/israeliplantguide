@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { getPlants, plants, setPlants, loadCatalog } from "./plants.js";
+import { isFirebaseImage } from "./image-store.js";
 
 const catalog = JSON.parse(readFileSync(new URL("./plants.json", import.meta.url), "utf8"));
 setPlants(catalog);
@@ -26,8 +27,8 @@ test("the supplied collection uses uploaded repository photos without invented w
   assert.ok(plants.every((plant) => plant.water === null));
   const photographed = plants.filter((plant) => plant.image);
   assert.equal(photographed.length, 54);
-  assert.ok(photographed.every((plant) => plant.image.startsWith("/images/uploads/") &&
-    existsSync(new URL(`.${plant.image}`, import.meta.url))));
+  assert.ok(photographed.every((plant) => isFirebaseImage(plant.image) || (plant.image.startsWith("/images/uploads/") &&
+    existsSync(new URL(`.${plant.image}`, import.meta.url)))));
   assert.equal(plants.some((plant) => plant.id === "olive"), false);
   const unknown = plants.find((plant) => plant.name.he === "מורדניה");
   assert.equal(unknown.image, "");
